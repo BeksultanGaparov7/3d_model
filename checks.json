@@ -1,13 +1,5 @@
 {
- "overlaps": [
-  {
-   "a": "Case base",
-   "b": "M2 screws",
-   "vol": 13.703,
-   "ok": true,
-   "note": "screw threads cut into the 1.7 mm pilot holes (intended)"
-  }
- ],
+ "overlaps": [],
  "play": [
   {
    "part": "ESP32-C3 SuperMini",
@@ -68,19 +60,61 @@
    "-Y": 0.0,
    "+Z": 0.0,
    "-Z": 0.0
+  },
+  {
+   "part": "M2 nuts",
+   "held_by": "side slot in each post; screw through it locks it",
+   "+X": 0.0,
+   "-X": 0.0,
+   "+Y": 0.0,
+   "-Y": 0.0,
+   "+Z": 0.15,
+   "-Z": 0.15
   }
  ],
  "assembly": [
   {
    "step": 1,
-   "part": "ESP32-C3 SuperMini",
-   "how": "Tilt the board ~35\u00b0, slide its USB-C socket under the wall lip, press the back end down until the 2 hooks click.",
+   "part": "M2 nut 0",
+   "how": "Slide an M2 nut sideways into the slot of post 1 (flat side down) until it sits over the hole.",
    "hard_collisions": 0,
-   "snap_steps": 9,
+   "snap_steps": 0,
    "ok": true
   },
   {
    "step": 2,
+   "part": "M2 nut 1",
+   "how": "Slide an M2 nut sideways into the slot of post 2 (flat side down) until it sits over the hole.",
+   "hard_collisions": 0,
+   "snap_steps": 0,
+   "ok": true
+  },
+  {
+   "step": 3,
+   "part": "M2 nut 2",
+   "how": "Slide an M2 nut sideways into the slot of post 3 (flat side down) until it sits over the hole.",
+   "hard_collisions": 0,
+   "snap_steps": 0,
+   "ok": true
+  },
+  {
+   "step": 4,
+   "part": "M2 nut 3",
+   "how": "Slide an M2 nut sideways into the slot of post 4 (flat side down) until it sits over the hole.",
+   "hard_collisions": 0,
+   "snap_steps": 0,
+   "ok": true
+  },
+  {
+   "step": 5,
+   "part": "ESP32-C3 SuperMini",
+   "how": "Tilt the board ~30\u00b0, slide its USB-C socket under the wall lip, press the back end down until the 2 hooks click.",
+   "hard_collisions": 0,
+   "snap_steps": 11,
+   "ok": true
+  },
+  {
+   "step": 6,
    "part": "Charger board",
    "how": "Lower it 2 mm away from the right wall, then push it against the wall: it clicks over the ramp and under 2 nubs.",
    "hard_collisions": 0,
@@ -88,7 +122,7 @@
    "ok": true
   },
   {
-   "step": 3,
+   "step": 7,
    "part": "Diode",
    "how": "Lay the diode (in heat-shrink) in the free space in the middle.",
    "hard_collisions": 0,
@@ -96,7 +130,7 @@
    "ok": true
   },
   {
-   "step": 4,
+   "step": 8,
    "part": "LiPo battery",
    "how": "Lay the battery in its pocket along the front wall.",
    "hard_collisions": 0,
@@ -104,7 +138,7 @@
    "ok": true
   },
   {
-   "step": 5,
+   "step": 9,
    "part": "Foam pad",
    "how": "Stick a 1 mm foam pad on top of the battery (yours already has one).",
    "hard_collisions": 0,
@@ -112,7 +146,7 @@
    "ok": true
   },
   {
-   "step": 6,
+   "step": 10,
    "part": "Button caps",
    "how": "Drop each cap inside the back wall and push its plunger out through the hole.",
    "hard_collisions": 0,
@@ -120,7 +154,7 @@
    "ok": true
   },
   {
-   "step": 7,
+   "step": 11,
    "part": "Tactile buttons",
    "how": "Press each 6\u00d76 switch down into its pocket behind the cap; nubs click over it.",
    "hard_collisions": 0,
@@ -128,7 +162,7 @@
    "ok": true
   },
   {
-   "step": 8,
+   "step": 12,
    "part": "OLED module",
    "how": "Lay the OLED glass-up on the 4 posts, holes over the posts.",
    "hard_collisions": 0,
@@ -136,7 +170,7 @@
    "ok": true
   },
   {
-   "step": 9,
+   "step": 13,
    "part": "Lid",
    "how": "Put the lid on; its skirt drops inside the walls.",
    "hard_collisions": 0,
@@ -144,9 +178,9 @@
    "ok": true
   },
   {
-   "step": 10,
+   "step": 14,
    "part": "M2 screws",
-   "how": "Drive 4\u00d7 M2\u00d710 countersunk self-tapping screws through the lid and the OLED into the posts. Snug, not tight.",
+   "how": "Put 4\u00d7 M2\u00d710 countersunk machine screws through the lid and the OLED and tighten them into the nuts. Snug, not tight.",
    "hard_collisions": 0,
    "snap_steps": 0,
    "ok": true
@@ -161,8 +195,8 @@
     48.6,
     16.6
    ],
-   "volume_cm3": 14.77,
-   "overhang_mm2": 69.9
+   "volume_cm3": 14.87,
+   "overhang_mm2": 142.5
   },
   {
    "file": "case_lid.stl",

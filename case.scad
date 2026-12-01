@@ -2,7 +2,8 @@
 //  OLED Gift Box  v2  (built around the measured parts)
 //  ESP32-C3 SuperMini + M242OLED (2.42" SSD1309, 72.5 x 44 board)
 //  + 1000 mAh LiPo 50x22x7 with its own micro-USB charger/switch board
-//  + 2x 6x6 buttons.  Lid + OLED held by 4x M2x10 screws.  One port: USB-C.
+//  + 2x 6x6 buttons.  Lid + OLED held by 4x M2x10 machine screws + 4x M2 nuts
+//  (nuts slide sideways into slots in the posts).  One port: USB-C.
 //
 //  openscad -D 'part="base"' -o base.stl case.scad
 // =====================================================================
@@ -61,7 +62,7 @@ bat_x0 = 8.3; bat_y0 = wall + clr;  bat_x1 = bat_x0 + bat_l; bat_y1 = bat_y0 + b
 // charger board: against the +X wall, hidden inside (charged through the SuperMini USB-C)
 cb_pd = 0;                                     // board is fully inside (no micro-USB opening)
 cb_x1 = W - wall + cb_pd;  cb_x0 = cb_x1 - cb_w;
-cb_y0 = 7.2;  cb_y1 = cb_y0 + cb_l;
+cb_y0 = 8.2;  cb_y1 = cb_y0 + cb_l;
 cb_usb_y = cb_y0 + cb_usb_c;  cb_sw_y = cb_y0 + cb_sw_c;
 cb_ztop = floor_t + cb_pcb;
 
@@ -75,7 +76,11 @@ btn_zc = floor_t + btn/2;
 dio = [7, 3, 3]; dio_x0 = 30; dio_y0 = 29;
 
 // M2 screws: through lid + OLED holes into the posts
-scr_len = 10; scr_d = 1.95; pilot_d = 1.7; hang_z = 9.0;   // the hanging post: screw tip pokes 0.8 mm out of its underside, clear of the SuperMini
+scr_len = 10; scr_d = 1.95; hang_z = 9.0;      // M2x10 machine screw; tip ends at Ht-10
+post_d = 7.0;  hang_d = 5.6;  clear_d = 2.4;   // hanging post is slimmer so the SuperMini can tilt in                  // posts and their screw clearance hole
+nut_af = 4.0;  nut_t = 1.6;  nut_z0 = 10.0;    // M2 hex nut (DIN 934); slot bottom height
+nut_slot_w = nut_af + 0.3;  nut_slot_h = nut_t + 0.3;
+nut_ang = [45, -45, 135, -135];               // slot direction of holes[0..3], toward the inside
 
 // ====================================================================
 module rbox(s, r) { hull() for (x=[r, s[0]-r], y=[r, s[1]-r]) translate([x,y,0]) cylinder(r=r, h=s[2]); }
@@ -105,10 +110,10 @@ module base(with_snaps=true) {
         translate([wall, wall, floor_t]) rbox([in_w, in_h, z_wall], 1.0);
       }
       // 3 screw posts from the floor; the one above the SuperMini hangs from the corner walls
-      for (i=[0,2,3]) translate([holes[i][0], holes[i][1], 0]) cylinder(d=5.2, h=z_oled);
+      for (i=[0,2,3]) translate([holes[i][0], holes[i][1], 0]) cylinder(d=post_d, h=z_oled);
       hull() {
-        translate([holes[1][0], holes[1][1], hang_z]) cylinder(d=5.2, h=z_oled-hang_z);
-        translate([holes[1][0]-2.6, H-wall-0.01, hang_z-4.6]) cube([5.2, 0.01, z_oled-hang_z+4.6]);
+        translate([holes[1][0], holes[1][1], hang_z]) cylinder(d=hang_d, h=z_oled-hang_z);
+        translate([holes[1][0]-hang_d/2, H-wall-0.01, hang_z-4.6]) cube([hang_d, 0.01, z_oled-hang_z+4.6]);
       }
       // ---- SuperMini cradle ----
       for (y = [mcu_y0+5.0, mcu_y0+11.5]) translate([wall+2, y, floor_t-0.01]) cube([mcu_l-4, 1.5, mcu_raise+0.01]);
@@ -137,8 +142,11 @@ module base(with_snaps=true) {
     translate([wall-pocket_d, mcu_y0-0.2, mcu_z0-0.2]) cube([pocket_d+0.01, mcu_w+0.4, mcu_t+0.4]);
     translate([wall-pocket_d, mcu_cy-usb_w/2-0.2, mcu_z0-0.2]) cube([pocket_d+0.01, usb_w+0.4, mcu_t+usb_h+0.34]);
     translate([-0.01, mcu_cy, usb_zc]) rrect_x(12.4, 6.8, 2.0, wall-pocket_d+0.02);
-    // pilot holes for the M2 screws (self-tapping into plastic)
-    for (p = holes) translate([p[0], p[1], Ht-scr_len-1.5]) cylinder(d=pilot_d, h=scr_len+2);
+    // M2 clearance holes + side slots for the nuts
+    for (i=[0:3]) translate([holes[i][0], holes[i][1], 0]) {
+      translate([0,0,Ht-scr_len-2.5]) cylinder(d=clear_d, h=scr_len+3);
+      translate([0,0,nut_z0]) rotate([0,0,nut_ang[i]]) translate([-2.35, -nut_slot_w/2, 0]) cube([2.35+7, nut_slot_w, nut_slot_h]);
+    }
     // button plunger holes
     for (x = btn_xs) translate([x, H-wall-0.01, btn_zc]) rotate([-90,0,0]) cylinder(d=4.3, h=wall+0.02);
   }
@@ -170,6 +178,9 @@ module lid_body() {
   }
 }
 module lid() lid_body();
+module nut(i) translate([holes[i][0], holes[i][1], nut_z0+0.15]) rotate([0,0,nut_ang[i]+60])
+  difference() { cylinder(d=nut_af/cos(30), h=nut_t, $fn=6); translate([0,0,-1]) cylinder(d=2.0, h=4, $fn=16); }
+module nuts() for (i=[0:3]) nut(i);
 module screws() for (p=holes) translate([p[0], p[1], 0]) {
   translate([0,0,Ht-scr_len]) cylinder(d=scr_d, h=scr_len-1.0);
   translate([0,0,Ht-1.0]) cylinder(d1=scr_d, d2=3.9, h=1.0);
@@ -225,7 +236,8 @@ module diode()  translate([dio_x0, dio_y0, floor_t]) cube(dio);
 // ----------------------------- SELECTOR ------------------------------
 module show(n) {
   if (n=="base") base(); else if (n=="base_nosnap") base(false); else if (n=="snaps") snaps();
-  else if (n=="lid") lid(); else if (n=="screws") screws();
+  else if (n=="lid") lid(); else if (n=="screws") screws(); else if (n=="nuts") nuts();
+  else if (n=="nut0") nut(0); else if (n=="nut1") nut(1); else if (n=="nut2") nut(2); else if (n=="nut3") nut(3);
   else if (n=="caps") caps(); else if (n=="cap") cap_print(); else if (n=="caps_print") caps_print();
   else if (n=="oled_pcb") oled_pcb(); else if (n=="oled_glass") oled_glass();
   else if (n=="oled_back") oled_back(); else if (n=="oled_hdr") oled_hdr();
@@ -242,7 +254,7 @@ if (part == "assembly") {
   color("RoyalBlue") oled_pcb(); color("#111") oled_glass(); color("#333") oled_hdr();
   color("#222") mcu_pcb(); color("Silver") mcu_usb();
   color("Silver") battery(); color("Green") cb_pcb(); color("Silver") cb_usb(); color("#222") cb_sw();
-  color("#222") buttons_body(); color("Orange") diode(); color("Gray") screws();
+  color("#222") buttons_body(); color("Orange") diode(); color("Gray") screws(); color("Silver") nuts();
 } else if (part == "dims") {
   echo(str("OUTER W=", W, " H=", H, " T=", Ht, " z_oled=", z_oled));
 } else show(part);
