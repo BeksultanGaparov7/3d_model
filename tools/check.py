@@ -19,7 +19,7 @@ GROUPS = {   # physical objects
     "LiPo battery": ["battery"], "Foam pad": ["bat_foam"],
     "Charger board": ["cb_pcb", "cb_usb", "cb_sw", "cb_chips"],
     "Tactile buttons": ["buttons_body", "buttons_top", "buttons_stem"],
-    "Diode": ["diode"], "M2 screws": ["screws"], "M2 nuts": ["nuts"],
+    "Diode": ["diode"], "M2 screws": ["screws"],
 }
 G = {k: union([P(n) for n in v]) for k, v in GROUPS.items()}
 RIGID = P("base_nosnap")
@@ -42,7 +42,7 @@ res = {"overlaps": [], "play": [], "assembly": [], "print": [], "dims": {}}
 names = list(G)
 
 # ---------- 1. interference in the final assembled position ----------
-EXPECTED = {}
+EXPECTED = {("Case base", "M2 screws"): "screw cuts its thread into the 1.7 mm hole (intended)"}
 for i, a in enumerate(names):
     for b in names[i + 1:]:
         v = ivol(G[a], G[b])
@@ -58,11 +58,10 @@ LOOSE = {"ESP32-C3 SuperMini": "wall pocket + lip over USB-C socket + back stop 
          "Charger board": "against the wall, side walls, ramp catch, 2 snap nubs",
          "Tactile buttons": "pocket walls + back rib + snap nubs",
          "Button caps": "flange inside wall; switch behind it",
-         "OLED module": "4 M2 screws through its holes; clamped between posts and lid",
-         "M2 nuts": "side slot in each post; screw through it locks it"}
+         "OLED module": "4 M2 screws through its holes; clamped between posts and lid"}
 STEP, MAXD = 0.05, 1.0
 for name, how in LOOSE.items():
-    others = union([G[k] for k in names if k not in (name, "Diode") and (k != "M2 screws" or name == "M2 nuts")])
+    others = union([G[k] for k in names if k not in (name, "Diode", "M2 screws")])
     row = {"part": name, "held_by": how}
     for d, v in DIRS.items():
         dist = None
@@ -103,17 +102,8 @@ STEPS = [
     ("Tactile buttons", "Press each 6×6 switch down into its pocket behind the cap; nubs click over it.", lin([0, 0, 25], 50)),
     ("OLED module", "Lay the OLED glass-up on the 4 posts, holes over the posts.", lin([0, 0, 25], 50)),
     ("Lid", "Put the lid on; its skirt drops inside the walls.", lin([0, 0, 25], 50)),
-    ("M2 screws", "Put 4× M2×10 countersunk machine screws through the lid and the OLED and tighten them into the nuts. Snug, not tight.", lin([0, 0, 12], 24)),
+    ("M2 screws", "Screw 4× M2×10 machine screws through the lid and the OLED into the posts. They cut their own thread: snug, not tight. Tip: cut the threads once in the empty case first.", lin([0, 0, 12], 24)),
 ]
-import math as _m
-NUT_ANG = [45, -45, 135, -135]
-for i, a in enumerate(NUT_ANG):
-    d = [_m.cos(_m.radians(a)) * 6.0, _m.sin(_m.radians(a)) * 6.0, 0]
-    G["M2 nut %d" % i] = P("nut%d" % i)
-NUT_STEPS = [("M2 nut %d" % i, "Slide an M2 nut sideways into the slot of post %d (flat side down) until it sits over the hole." % (i + 1),
-              [tf.translation_matrix([_m.cos(_m.radians(a)) * 6.0, _m.sin(_m.radians(a)) * 6.0, z]) for z in np.linspace(25, 0, 51)] +
-              lin([_m.cos(_m.radians(a)) * 6.0, _m.sin(_m.radians(a)) * 6.0, 0], 24)) for i, a in enumerate(NUT_ANG)]
-STEPS = NUT_STEPS + STEPS
 installed = []
 for name, how, path in STEPS:
     rigid = union([RIGID] + [G[k] for k in installed])
@@ -122,7 +112,7 @@ for name, how, path in STEPS:
     for M in path:
         m = moved(G[name], M)
         if name == "M2 screws":
-            h = ivol(m, union([RIGID] + [G[k] for k in installed]))
+            h = ivol(m, union([G[k] for k in installed]))
             s = 0
         else:
             h = ivol(m, rigid)

@@ -2,8 +2,8 @@
 //  OLED Gift Box  v2  (built around the measured parts)
 //  ESP32-C3 SuperMini + M242OLED (2.42" SSD1309, 72.5 x 44 board)
 //  + 1000 mAh LiPo 50x22x7 with its own micro-USB charger/switch board
-//  + 2x 6x6 buttons.  Lid + OLED held by 4x M2x10 machine screws + 4x M2 nuts
-//  (nuts slide sideways into slots in the posts).  One port: USB-C.
+//  + 2x 6x6 buttons.  Lid + OLED held by 4x M2x10 machine screws that cut
+//  their own thread in 1.7 mm holes in the posts (no nuts).  One port: USB-C.
 //
 //  openscad -D 'part="base"' -o base.stl case.scad
 // =====================================================================
@@ -77,7 +77,7 @@ dio = [7, 3, 3]; dio_x0 = 30; dio_y0 = 29;
 
 // M2 screws: through lid + OLED holes into the posts
 scr_len = 10; scr_d = 1.95; hang_z = 9.0;      // M2x10 machine screw; tip ends at Ht-10
-post_d = 7.0;  hang_d = 5.6;  clear_d = 2.4;   // hanging post is slimmer so the SuperMini can tilt in                  // posts and their screw clearance hole
+post_d = 7.0;  hang_d = 5.6;  pilot_d = 1.7;   // hanging post is slimmer so the SuperMini can tilt in; 1.7 mm = M2 thread-forming hole                  // posts and their screw clearance hole
 nut_af = 4.0;  nut_t = 1.6;  nut_z0 = 10.0;    // M2 hex nut (DIN 934); slot bottom height
 nut_slot_w = nut_af + 0.3;  nut_slot_h = nut_t + 0.3;
 nut_ang = [45, -45, 135, -135];               // slot direction of holes[0..3], toward the inside
@@ -142,11 +142,8 @@ module base(with_snaps=true) {
     translate([wall-pocket_d, mcu_y0-0.2, mcu_z0-0.2]) cube([pocket_d+0.01, mcu_w+0.4, mcu_t+0.4]);
     translate([wall-pocket_d, mcu_cy-usb_w/2-0.2, mcu_z0-0.2]) cube([pocket_d+0.01, usb_w+0.4, mcu_t+usb_h+0.34]);
     translate([-0.01, mcu_cy, usb_zc]) rrect_x(12.4, 6.8, 2.0, wall-pocket_d+0.02);
-    // M2 clearance holes + side slots for the nuts
-    for (i=[0:3]) translate([holes[i][0], holes[i][1], 0]) {
-      translate([0,0,Ht-scr_len-2.5]) cylinder(d=clear_d, h=scr_len+3);
-      translate([0,0,nut_z0]) rotate([0,0,nut_ang[i]]) translate([-2.35, -nut_slot_w/2, 0]) cube([2.35+7, nut_slot_w, nut_slot_h]);
-    }
+    // 1.7 mm holes: an M2 machine screw cuts its own thread in the plastic
+    for (i=[0:3]) translate([holes[i][0], holes[i][1], Ht-scr_len-2.0]) cylinder(d=pilot_d, h=scr_len+3);
     // button plunger holes
     for (x = btn_xs) translate([x, H-wall-0.01, btn_zc]) rotate([-90,0,0]) cylinder(d=4.3, h=wall+0.02);
   }
@@ -254,7 +251,7 @@ if (part == "assembly") {
   color("RoyalBlue") oled_pcb(); color("#111") oled_glass(); color("#333") oled_hdr();
   color("#222") mcu_pcb(); color("Silver") mcu_usb();
   color("Silver") battery(); color("Green") cb_pcb(); color("Silver") cb_usb(); color("#222") cb_sw();
-  color("#222") buttons_body(); color("Orange") diode(); color("Gray") screws(); color("Silver") nuts();
+  color("#222") buttons_body(); color("Orange") diode(); color("Gray") screws();
 } else if (part == "dims") {
   echo(str("OUTER W=", W, " H=", H, " T=", Ht, " z_oled=", z_oled));
 } else show(part);
