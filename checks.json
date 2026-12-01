@@ -11,7 +11,7 @@
  "play": [
   {
    "part": "ESP32-C3 SuperMini",
-   "held_by": "wall pocket + lip over USB-C socket + back stop + 2 snap hooks",
+   "held_by": "board edge on the wall + lip over USB-C socket + back stop + 2 snap hooks",
    "+X": 0.2,
    "-X": 0.0,
    "+Y": 0.15,
@@ -31,8 +31,8 @@
   },
   {
    "part": "Charger board",
-   "held_by": "against the wall, side walls, ramp catch, 2 snap nubs",
-   "+X": 0.0,
+   "held_by": "micro-USB against the wall, side walls, ramp catch, 2 snap nubs",
+   "+X": 0.2,
    "-X": 0.15,
    "+Y": 0.15,
    "-Y": 0.15,
@@ -41,11 +41,21 @@
   },
   {
    "part": "Tactile buttons",
-   "held_by": "pocket walls + back rib + snap nubs",
-   "+X": 0.15,
-   "-X": 0.15,
+   "held_by": "pocket walls + centre back stop + snap nubs",
+   "+X": 0.25,
+   "-X": 0.25,
    "+Y": 0.0,
    "-Y": 0.0,
+   "+Z": 0.05,
+   "-Z": 0.0
+  },
+  {
+   "part": "Slide switch",
+   "held_by": "pocket + lever slot + snap nubs + ramp catch",
+   "+X": 0.0,
+   "-X": 0.15,
+   "+Y": 0.15,
+   "-Y": 0.15,
    "+Z": 0.05,
    "-Z": 0.0
   },
@@ -55,7 +65,7 @@
    "+X": 0.15,
    "-X": 0.15,
    "+Y": 0.0,
-   "-Y": 0.0,
+   "-Y": 0.3,
    "+Z": 0.15,
    "-Z": 0.15
   },
@@ -74,9 +84,9 @@
   {
    "step": 1,
    "part": "ESP32-C3 SuperMini",
-   "how": "Tilt the board ~30\u00b0, slide its USB-C socket under the wall lip, press the back end down until the 2 hooks click.",
+   "how": "Tilt the board ~25\u00b0, push its USB-C socket into the opening under the lip, press the back end down until the 2 hooks click.",
    "hard_collisions": 0,
-   "snap_steps": 11,
+   "snap_steps": 12,
    "ok": true
   },
   {
@@ -89,6 +99,14 @@
   },
   {
    "step": 3,
+   "part": "Slide switch",
+   "how": "Lower it 4.5 mm away from the right wall, push the lever out through the slot; it clicks over the ramp.",
+   "hard_collisions": 0,
+   "snap_steps": 21,
+   "ok": true
+  },
+  {
+   "step": 4,
    "part": "Diode",
    "how": "Lay the diode (in heat-shrink) in the free space in the middle.",
    "hard_collisions": 0,
@@ -96,7 +114,7 @@
    "ok": true
   },
   {
-   "step": 4,
+   "step": 5,
    "part": "LiPo battery",
    "how": "Lay the battery in its pocket along the front wall.",
    "hard_collisions": 0,
@@ -104,7 +122,7 @@
    "ok": true
   },
   {
-   "step": 5,
+   "step": 6,
    "part": "Foam pad",
    "how": "Stick a 1 mm foam pad on top of the battery (yours already has one).",
    "hard_collisions": 0,
@@ -112,7 +130,7 @@
    "ok": true
   },
   {
-   "step": 6,
+   "step": 7,
    "part": "Button caps",
    "how": "Drop each cap inside the back wall and push its plunger out through the hole.",
    "hard_collisions": 0,
@@ -120,7 +138,7 @@
    "ok": true
   },
   {
-   "step": 7,
+   "step": 8,
    "part": "Tactile buttons",
    "how": "Press each 6\u00d76 switch down into its pocket behind the cap; nubs click over it.",
    "hard_collisions": 0,
@@ -128,7 +146,7 @@
    "ok": true
   },
   {
-   "step": 8,
+   "step": 9,
    "part": "OLED module",
    "how": "Lay the OLED glass-up on the 4 posts, holes over the posts.",
    "hard_collisions": 0,
@@ -136,7 +154,7 @@
    "ok": true
   },
   {
-   "step": 9,
+   "step": 10,
    "part": "Lid",
    "how": "Put the lid on; its skirt drops inside the walls.",
    "hard_collisions": 0,
@@ -144,7 +162,7 @@
    "ok": true
   },
   {
-   "step": 10,
+   "step": 11,
    "part": "M2 screws",
    "how": "Screw 4\u00d7 M2\u00d710 machine screws through the lid and the OLED into the posts. They cut their own thread: snug, not tight. Tip: cut the threads once in the empty case first.",
    "hard_collisions": 0,
@@ -156,28 +174,31 @@
   {
    "file": "case_base.stl",
    "watertight": true,
+   "bodies": 1,
    "size": [
     77.1,
     48.6,
-    16.6
+    17.1
    ],
-   "volume_cm3": 15.08,
-   "overhang_mm2": 70.7
+   "volume_cm3": 15.3,
+   "overhang_mm2": 92.5
   },
   {
    "file": "case_lid.stl",
    "watertight": true,
+   "bodies": 1,
    "size": [
     77.1,
     48.6,
     3.6
    ],
-   "volume_cm3": 2.27,
+   "volume_cm3": 2.31,
    "overhang_mm2": 0.0
   },
   {
    "file": "button_caps_x2.stl",
    "watertight": true,
+   "bodies": 2,
    "size": [
     14.4,
     5.2,
@@ -190,6 +211,6 @@
  "dims": {
   "W": 77.1,
   "H": 48.6,
-  "T": 18.2
+  "T": 18.7
  }
 }

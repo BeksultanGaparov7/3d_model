@@ -14,7 +14,7 @@ COMPONENTS = ["base", "base_nosnap", "snaps", "lid", "screws", "caps",
               "oled_pcb", "oled_glass", "oled_back", "oled_hdr",
               "mcu_pcb", "mcu_pads", "mcu_usb", "mcu_chip", "mcu_parts", "battery", "bat_foam",
               "cb_pcb", "cb_usb", "cb_sw", "cb_chips",
-              "buttons_body", "buttons_top", "buttons_stem", "diode"]
+              "buttons_body", "buttons_top", "buttons_stem", "buttons_legs", "diode", "sw_body", "sw_lever"]
 PRINT = {"case_base": "base", "case_lid": "lid", "button_caps_x2": "caps_print"}
 
 

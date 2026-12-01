@@ -18,7 +18,8 @@ GROUPS = {   # physical objects
     "ESP32-C3 SuperMini": ["mcu_pcb", "mcu_usb", "mcu_chip", "mcu_parts"],
     "LiPo battery": ["battery"], "Foam pad": ["bat_foam"],
     "Charger board": ["cb_pcb", "cb_usb", "cb_sw", "cb_chips"],
-    "Tactile buttons": ["buttons_body", "buttons_top", "buttons_stem"],
+    "Tactile buttons": ["buttons_body", "buttons_top", "buttons_stem", "buttons_legs"],
+    "Slide switch": ["sw_body", "sw_lever"],
     "Diode": ["diode"], "M2 screws": ["screws"],
 }
 G = {k: union([P(n) for n in v]) for k, v in GROUPS.items()}
@@ -53,10 +54,11 @@ print("Interference:", res["overlaps"])
 
 # ---------- 2. play: how far each part can move before touching something ----------
 DIRS = {"+X": [1, 0, 0], "-X": [-1, 0, 0], "+Y": [0, 1, 0], "-Y": [0, -1, 0], "+Z": [0, 0, 1], "-Z": [0, 0, -1]}
-LOOSE = {"ESP32-C3 SuperMini": "wall pocket + lip over USB-C socket + back stop + 2 snap hooks",
+LOOSE = {"ESP32-C3 SuperMini": "board edge on the wall + lip over USB-C socket + back stop + 2 snap hooks",
          "LiPo battery": "3-wall pocket + case wall; foam pad under the OLED",
-         "Charger board": "against the wall, side walls, ramp catch, 2 snap nubs",
-         "Tactile buttons": "pocket walls + back rib + snap nubs",
+         "Charger board": "micro-USB against the wall, side walls, ramp catch, 2 snap nubs",
+         "Tactile buttons": "pocket walls + centre back stop + snap nubs",
+         "Slide switch": "pocket + lever slot + snap nubs + ramp catch",
          "Button caps": "flange inside wall; switch behind it",
          "OLED module": "4 M2 screws through its holes; clamped between posts and lid"}
 STEP, MAXD = 0.05, 1.0
@@ -79,22 +81,19 @@ def drop_then_slide(off, n=20):
     return [tf.translation_matrix([off[0], off[1], z]) for z in np.linspace(25, 0, 51)] + lin([off[0], off[1], 0], n)
 
 # SuperMini: tilt (back end up) about the inner edge of the USB lip, slide in, rotate down past hooks
-pz = 0  # filled below from geometry
-mcu = G["ESP32-C3 SuperMini"]; b = mcu.bounds
-lip = [2.0, (b[0][1] + b[1][1]) / 2, b[1][2] if False else 0]
-usb = G["ESP32-C3 SuperMini"]
-# lip edge = top of the USB socket at the inner wall face (x = wall = 2.0)
+# pivot = inner edge of the wall lip, right above the USB-C socket top
 sock = P("mcu_usb").bounds
-lip = [2.0, (sock[0][1] + sock[1][1]) / 2, sock[1][2]]
+lip = [3.0, (sock[0][1] + sock[1][1]) / 2, sock[1][2]]
 def mT(theta, dx, dz):
     return tf.translation_matrix([dx, 0, dz]) @ tf.rotation_matrix(math.radians(theta), [0, 1, 0], lip)
-TH = -30
+TH = -25
 mpath = [mT(TH, 5.0, z) for z in np.linspace(25, 0, 51)] + [mT(TH, dx, 0) for dx in np.linspace(5.0, 0, 41)] + \
         [mT(th, 0, 0) for th in np.linspace(TH, 0, 71)]
 
 STEPS = [
-    ("ESP32-C3 SuperMini", "Tilt the board ~30°, slide its USB-C socket under the wall lip, press the back end down until the 2 hooks click.", mpath),
+    ("ESP32-C3 SuperMini", "Tilt the board ~25°, push its USB-C socket into the opening under the lip, press the back end down until the 2 hooks click.", mpath),
     ("Charger board", "Lower it 2 mm away from the right wall, then push it against the wall: it clicks over the ramp and under 2 nubs.", drop_then_slide([-2.0, 0])),
+    ("Slide switch", "Lower it 4.5 mm away from the right wall, push the lever out through the slot; it clicks over the ramp.", drop_then_slide([-4.5, 0])),
     ("Diode", "Lay the diode (in heat-shrink) in the free space in the middle.", lin([0, 0, 25], 50)),
     ("LiPo battery", "Lay the battery in its pocket along the front wall.", lin([0, 0, 25], 50)),
     ("Foam pad", "Stick a 1 mm foam pad on top of the battery (yours already has one).", lin([0, 0, 25], 50)),
@@ -135,7 +134,8 @@ for f in ["case_base", "case_lid", "button_caps_x2"]:
     n = m.face_normals; c = m.triangles_center
     down = (n[:, 2] < -0.5) & (c[:, 2] > 0.2)
     steep = (n[:, 2] < -0.71) & (c[:, 2] > 0.2)
-    res["print"].append({"file": f + ".stl", "watertight": bool(m.is_watertight),
+    bodies = len(m.split(only_watertight=False))
+    res["print"].append({"file": f + ".stl", "watertight": bool(m.is_watertight), "bodies": bodies,
                          "size": [round(float(x), 1) for x in m.extents],
                          "volume_cm3": round(float(m.volume) / 1000, 2),
                          "overhang_mm2": round(float(m.area_faces[steep].sum()), 1)})
