@@ -73,8 +73,8 @@ btn_xs = [36, 50];
 rib_y0 = H - wall - cap_fl - 0.3 - btn_total - 1.0;  btn_y0 = rib_y0 + 1.0;   // 0.3 mm spare so the button is never pre-pressed
 btn_zc = floor_t + btn/2;
 
-// diode (SS14 in heat-shrink) lives in the free middle area
-dio = [7, 3, 3]; dio_x0 = 32; dio_y0 = 29;
+// diode 1N5824 (axial, body ~9.5 x 5.3 mm) in heat-shrink lives in the free middle area
+dio = [11, 6, 6]; dio_x0 = 32; dio_y0 = 29;
 
 // slide switch: lever through the +X wall, above the charger board
 sw_yc = 35.0;  sw_zc = floor_t + sw_h/2;  sw_x1 = W - wall;  sw_x0 = sw_x1 - sw_d;
