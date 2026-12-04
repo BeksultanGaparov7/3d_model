@@ -239,7 +239,7 @@ svg text{font-family:var(--f-mono)}
       <tr><td>ESP32-C3, WiFi/Bluetooth off</td><td class="num">22 mA @80 MHz<br>28 mA @160 MHz</td><td>Modem-sleep figures (<a href="https://docs.deneyapkart.org/en/Cards/Deneyap-Kart-G/Power-Consumption-esp32-c3.md" target="_blank" rel="noopener">Deneyap measurements</a>). Sleeping between frames is an estimate.</td></tr>
       <tr><td>2.42″ OLED panel</td><td class="num">≈ 3 mA idle<br>+ up to ≈ 180 mA all-white</td><td>The panel draws 18 mA at 13 V with 50 % of pixels on. The board's own boost converter (the coil and SS14 on its back) turns that into roughly 90 mA from 3.3 V.</td></tr>
       <tr><td>Regulator, leakage</td><td class="num">≈ 0.5 mA</td><td>Remove the SuperMini's red power LED to save another 2–3 mA.</td></tr>
-      <tr><td>Usable battery</td><td class="num">≈ 65 %</td><td>The battery reaches the 3.3 V regulator through two diodes (yours and the one on the SuperMini), about 0.6 V in total. The box runs until the battery is at about 3.7 V.</td></tr>
+      <tr><td>Usable battery</td><td class="num">≈ 50 %</td><td>The battery reaches the chip through your diode, the diode on the SuperMini and its 3.3 V regulator: together they take about 0.7–1.0 V. So on battery the chip gets a bit under 3.3 V most of the time, which is fine for it. The box runs until the battery is at about 3.7 V. A battery check in the firmware will then show “charge me” and stop, instead of flickering.</td></tr>
     </tbody></table></div>
   <p class="note">Dark backgrounds with thin lines at medium brightness can easily double the runtime.</p>
 </section>
@@ -1771,7 +1771,7 @@ function calc(){
   const lit=+$("lit").value/100, con=+$("con").value/100, cpu=+$("cpu").value, cap=+$("cap").value;
   $("litO").textContent = Math.round(lit*100)+" %"; $("conO").textContent = Math.round(con*100)+" %";
   const oled = 3 + 180*lit*con, other = 0.5, tot = cpu+oled+other;
-  const h = cap*0.65/tot;
+  const h = cap*0.50/tot;
   $("hours").textContent = h>=10 ? h.toFixed(0) : h.toFixed(1);
   $("headHours").textContent = "≈ "+(h>=10?h.toFixed(0):h.toFixed(1))+" h";
   $("draw").textContent = "Average draw ≈ "+tot.toFixed(0)+" mA (CPU "+cpu+" · OLED "+oled.toFixed(0)+" · rest "+other+")";
