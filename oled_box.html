@@ -248,7 +248,7 @@ svg text{font-family:var(--f-mono)}
   <h2 id="hwire">Wiring</h2>
   <div class="panel">
     <h3>Every connection</h3>
-    <p class="note" style="margin-top:4px">Each line is one wire. Every ⏚ symbol is ground: connect them all to a GND pin of the SuperMini. The SuperMini is drawn from the top (chip side up) with its USB-C at the bottom, the same way the labels are printed on it.</p>
+    <p class="note" style="margin-top:4px">Each line is one wire. <b>Black wires are minus (GND).</b> All of them end at the GND pin of the SuperMini; a dot means the wires are joined there. Where a wire hops over another with a little bump, they are not connected. The SuperMini is drawn from the top (chip side up) with its USB-C at the bottom, the same way the labels are printed on it.</p>
     <div class="wiring">
     <svg viewBox="0 0 360 648" role="img" aria-label="Wiring diagram: OLED, buttons, charger board, battery and diode connected to the ESP32-C3 SuperMini">
       <defs>
@@ -293,14 +293,18 @@ svg text{font-family:var(--f-mono)}
       <!-- buttons -->
       <g fill="none" stroke="#868e96" stroke-width="2.2">
         <path d="M104 150 H120"/><path d="M104 178 H120"/>
-        <path d="M70 150 H62 V152"/><path d="M70 178 H62 V180"/>
       </g>
+      <!-- button minus legs: black wires to the black GND wire, hopping over the orange and yellow wires -->
+      <g fill="none" stroke="var(--ink)" stroke-width="2.2">
+        <path d="M70 150 H54 a4 4 0 0 0 -8 0 H39 a4 4 0 0 0 -8 0 H20"/>
+        <path d="M70 178 H54 a4 4 0 0 0 -8 0 H39 a4 4 0 0 0 -8 0 H20"/>
+      </g>
+      <g fill="var(--ink)"><circle cx="20" cy="150" r="3.5"/><circle cx="20" cy="178" r="3.5"/></g>
       <g>
         <rect x="70" y="141" width="34" height="18" rx="3" fill="var(--panel)" stroke="var(--ink)"/>
         <text x="87" y="154" text-anchor="middle" font-size="9.5" fill="var(--ink)">BTN A</text>
         <rect x="70" y="169" width="34" height="18" rx="3" fill="var(--panel)" stroke="var(--ink)"/>
         <text x="87" y="182" text-anchor="middle" font-size="9.5" fill="var(--ink)">BTN B</text>
-        <use href="#gnd" x="62" y="152"/><use href="#gnd" x="62" y="180"/>
       </g>
       <!-- pin dots on SuperMini -->
       <g fill="#f1c40f">
@@ -314,7 +318,7 @@ svg text{font-family:var(--f-mono)}
         <path d="M300 450 V436" stroke="#f08c00"/>
         <path d="M300 414 V400 H286" stroke="#f08c00"/>
         <path d="M264 400 H100" stroke="#e03131"/>
-        <path d="M160 490 H140 V496" stroke="var(--ink)" stroke-width="1.8"/>
+        <path d="M160 490 H60 V318" stroke="var(--ink)"/>
         <path d="M292 530 V566" stroke="#e03131"/>
         <path d="M312 530 V566" stroke="var(--ink)"/>
       </g>
@@ -329,7 +333,8 @@ svg text{font-family:var(--f-mono)}
       <path d="M286 393 V407 L266 400 Z" fill="#f08c00" stroke="var(--ink)" stroke-width="1"/>
       <path d="M265 392 V408" stroke="var(--ink)" stroke-width="3"/>
       <text x="266" y="391" font-size="8.5" fill="var(--muted)">diode</text>
-      <use href="#gnd" x="140" y="496"/>
+      <circle cx="60" cy="318" r="3.5" fill="var(--ink)"/>
+      <text x="64" y="484" font-size="8.5" fill="var(--muted)">minus</text>
       <!-- charger board -->
       <rect x="160" y="450" width="180" height="80" rx="6" fill="#2f8a4c" stroke="var(--ink)" stroke-width="1.4"/>
       <text x="168" y="520" font-size="11" font-weight="600" fill="#ffffff">TP4056 board</text>
@@ -341,12 +346,12 @@ svg text{font-family:var(--f-mono)}
       <!-- battery -->
       <rect x="230" y="566" width="110" height="44" rx="6" fill="#c3c7cf" stroke="var(--ink)" stroke-width="1.4"/>
       <text x="285" y="585" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d1f24">LiPo 1000 mAh</text>
-      <text x="285" y="600" text-anchor="middle" font-size="9" fill="#1d1f24">red → B+ · black → B−</text>
+      <text x="285" y="600" text-anchor="middle" font-size="8.5" fill="#1d1f24">red→B+  black→B−</text>
       <!-- notes -->
       <g font-size="9" fill="var(--muted)">
-        <text x="10" y="446">USB-C cable:</text>
-        <text x="10" y="458">power + charge</text>
-        <text x="10" y="470">+ upload code</text>
+        <text x="10" y="548">USB-C cable:</text>
+        <text x="10" y="560">power + charge</text>
+        <text x="10" y="572">+ upload code</text>
         <text x="10" y="628">Diode stripe side → the 5V pin.</text>
         <text x="10" y="640">USB never pushes current into the battery.</text>
       </g>
