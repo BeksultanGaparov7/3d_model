@@ -147,8 +147,8 @@
     48.6,
     17.5
    ],
-   "volume_cm3": 14.51,
-   "overhang_mm2": 68.0
+   "volume_cm3": 14.53,
+   "overhang_mm2": 49.3
   },
   {
    "file": "case_lid.stl",
@@ -159,7 +159,7 @@
     48.6,
     3.6
    ],
-   "volume_cm3": 2.31,
+   "volume_cm3": 2.38,
    "overhang_mm2": 0.0
   },
   {

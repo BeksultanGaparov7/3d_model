@@ -48,6 +48,7 @@ btn = 6.0; btn_body = 3.5; btn_total = 5.0;    // 6x6x5 tactile switch
 tape = 1.0;                                    // double-sided foam tape under every part
 clr = 0.3; wall = 2.0; floor_t = 1.6; lid_t = 1.6; r_out = 3.0;
 sfit = 0.25;                                   // lid skirt fit
+skirt = 1.2;                                   // lid skirt wall = 3 lines of a 0.4 mm nozzle
 so_h = 2.0;                                    // lid posts: board top -> lid underside
 z_part = floor_t + tape;                       // underside of every taped part
 
@@ -91,6 +92,7 @@ sw_yc = 35.0;  sw_x1 = W - wall;  sw_x0 = sw_x1 - sw_d;  sw_zc = z_part + sw_h/2
 // M2 screws: through lid + OLED holes into the posts
 scr_len = 10; scr_d = 1.95;                    // M2x10 machine screw; tip ends at Ht-10
 post_d = 7.0;  hang_d = 5.6;  pilot_d = 1.7;   // 1.7 mm = M2 thread-forming hole
+hang_drop = 6.5;                                // its underside meets the wall this far lower: slope stays under 45 deg, prints without supports
 hang_z = z_oled - 4.0;                         // the post above the SuperMini hangs from the corner walls (room for wires under it)
 
 // ====================================================================
@@ -110,7 +112,7 @@ module base() {
       for (i=[0,2,3]) translate([holes[i][0], holes[i][1], 0]) cylinder(d=post_d, h=z_oled);
       hull() {
         translate([holes[1][0], holes[1][1], hang_z]) cylinder(d=hang_d, h=z_oled-hang_z);
-        translate([holes[1][0]-hang_d/2, H-wall-0.01, hang_z-4.6]) cube([hang_d, 0.01, z_oled-hang_z+4.6]);
+        translate([holes[1][0]-hang_d/2, H-wall-0.01, hang_z-hang_drop]) cube([hang_d, 0.01, z_oled-hang_z+hang_drop]);
       }
     }
     // USB-C opening (socket face flush with the outside; roomy for tape-height tolerance)
@@ -120,7 +122,7 @@ module base() {
     // 1.7 mm holes: an M2 machine screw cuts its own thread in the plastic
     for (i=[0:3]) translate([holes[i][0], holes[i][1], Ht-scr_len-2.0]) cylinder(d=pilot_d, h=scr_len+3);
     // button plunger holes
-    for (x = btn_xs) translate([x, H-wall-0.01, btn_zc]) rotate([-90,0,0]) cylinder(d=4.3, h=wall+0.02);
+    for (x = btn_xs) translate([x, H-wall-0.01, btn_zc]) rotate([-90,0,0]) cylinder(d=4.5, h=wall+0.02);
   }
 }
 
@@ -129,19 +131,19 @@ module lid() {
   difference() {
     union() {
       translate([0,0,z_wall]) rbox([W, H, lid_t], r_out);
-      for (p = holes) translate([p[0], p[1], z_ptop]) cylinder(d=4.2, h=so_h+0.01);
+      for (p = holes) translate([p[0], p[1], z_ptop]) cylinder(d=4.4, h=so_h+0.01);
       // skirt inside the walls, above the OLED board
       translate([0,0,z_ptop+0.2]) difference() {
         translate([wall+sfit, wall+sfit, 0]) rbox([in_w-2*sfit, in_h-2*sfit, z_wall-z_ptop-0.19], 0.9);
-        translate([wall+sfit+1.0, wall+sfit+1.0, -1]) rbox([in_w-2*sfit-2.0, in_h-2*sfit-2.0, 5], 0.5);
+        translate([wall+sfit+skirt, wall+sfit+skirt, -1]) rbox([in_w-2*sfit-2*skirt, in_h-2*sfit-2*skirt, 5], 0.5);
       }
     }
     // window = glass outline + 0.5 (the glass may poke through)
     translate([gx0-0.5, gy0-0.5, z_ptop]) cube([glass_l+1.0, glass_w+1.0, 10]);
     // countersunk M2 holes
     for (p = holes) translate([p[0], p[1], 0]) {
-      translate([0,0,z_ptop-0.01]) cylinder(d=2.3, h=Ht);
-      translate([0,0,Ht-1.1]) cylinder(d1=2.3, d2=4.3, h=1.11);
+      translate([0,0,z_ptop-0.01]) cylinder(d=2.4, h=Ht);
+      translate([0,0,Ht-1.1]) cylinder(d1=2.4, d2=4.4, h=1.11);
     }
   }
 }

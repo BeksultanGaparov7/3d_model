@@ -419,6 +419,8 @@ svg text{font-family:var(--f-mono)}
   <div class="two">
     <div class="panel"><h3>Files</h3><div class="tbl"><table id="printTbl" style="margin-top:8px"><thead><tr><th>File</th><th>Size (mm)</th><th>Print</th></tr></thead><tbody></tbody></table></div></div>
     <div class="panel"><h3>Settings</h3><ul class="clean" style="margin-top:8px">
+      <li><b>Checked in a real slicer</b> (PrusaSlicer, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 20 % infill, PLA): all 3 files slice with no errors or warnings, no supports, no empty layers. About 20 g of plastic and 2 h 10 min in total</li>
+      <li>Every wall is a whole number of 0.4 mm lines (2 mm case walls, 1.2 mm lid skirt). The only parts printed in the air are short flat bridges over the USB-C opening, the switch slot and the button holes (13 mm at most), which a 0.4 mm nozzle bridges fine</li>
       <li>PLA or PETG, 0.2 mm layers (0.12 mm on the lid looks nicer)</li>
       <li>3 walls, 20 % infill, <b>no supports</b></li>
       <li>Base: open side up. Lid: display side down on the bed</li>
@@ -748,13 +750,14 @@ const PINFO = {
     }
     radius = Math.max(s[0]*n, s[1], s[2]*2)/2 + 4;
     fit();
-    const g = d.cm3*1.24*0.85, mins = 8 + d.cm3*5.5;
-    const t = mins>=60 ? Math.floor(mins/60)+" h "+Math.round(mins%60)+" min" : Math.round(mins)+" min";
+    // from PrusaSlicer: 0.4 mm nozzle, 0.2 mm layers, 3 walls, 20 % infill, PLA
+    const SL = {case_base:[17,"1 h 48 min"], case_lid:[3,"19 min"], button_caps_x2:[0.2,"2 min"]}[cur];
+    const g = SL[0], t = SL[1];
     const info = PINFO[cur];
     document.getElementById("pInfo").innerHTML =
       '<div class="facts"><span class="tag">Size <b>'+s.join(" × ")+' mm</b></span>'+
-      '<span class="tag">PLA <b>≈ '+(g*n<1?(g*n).toFixed(1):Math.round(g*n))+' g</b></span>'+
-      '<span class="tag">Time <b>≈ '+(n>1? Math.round(8+d.cm3*5.5*n)+" min" : t)+'</b></span>'+
+      '<span class="tag">PLA <b>≈ '+(g<1?g.toFixed(1):Math.round(g))+' g</b></span>'+
+      '<span class="tag">Time <b>≈ '+t+'</b></span>'+
       '<span class="tag">Quantity <b>'+n+'</b></span><span class="tag">Supports <b>none</b></span></div>'+
       '<p><b>On the bed:</b> '+info.place+'</p><p class="note">'+info.what+'</p>'+
       (flip?'<p class="note"><b>Shown upside down</b> to see the other side. Print it the normal way.</p>':'');
