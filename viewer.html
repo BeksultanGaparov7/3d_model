@@ -113,9 +113,9 @@ svg text{font-family:var(--f-mono)}
 <header>
   <span class="eyebrow">Birthday build · ESP32-C3 SuperMini + 2.42″ OLED</span>
   <h1>OLED Gift Box</h1>
-  <p>A pocket-sized desk keepsake that plays animations on a 128×64 display. It runs on its own 1000 mAh battery, and one USB-C cable powers it, charges it and uploads code. This version is built around your measured parts: your M242OLED board, your SuperMini, and your battery with its charger board. Everything below comes from the same model as the print files.</p>
+  <p>A pocket-sized desk keepsake that plays animations on a 128×64 display. It runs on its own 1000 mAh battery, and one USB-C cable powers it, charges it and uploads code. This version is built around your measured parts: your M242OLED board, your SuperMini, your battery, the TP4056 charger board, your slide switch and the 1N5824 diode. The case is hollow inside: every part sits on a pad of double-sided foam tape, so nothing has to click in. Everything below comes from the same model as the print files.</p>
   <div class="specs">
-    <span class="tag">Outside <b>77.1 × 48.6 × 18.7 mm</b></span>
+    <span class="tag">Outside <b>77.1 × 48.6 × 19.1 mm</b></span>
     <span class="tag">Battery <b>1000 mAh</b></span>
     <span class="tag">Runtime <b id="headHours">≈ 22 h</b></span>
     <span class="tag">Screws <b>4 × M2×10, no nuts</b></span>
@@ -135,7 +135,6 @@ svg text{font-family:var(--f-mono)}
       <button class="chip" id="vAssembled" aria-pressed="true">Assembled</button>
       <button class="chip" id="vXray" aria-pressed="false">X-ray case</button>
       <button class="chip" id="vNoLid" aria-pressed="false">Hide lid</button>
-      <button class="chip" id="vSnaps" aria-pressed="false">Show snap clips</button>
       <button class="chip" id="vReset">Reset camera</button>
     </div>
     <div class="row"><span class="lbl">Explode</span><input type="range" id="explode" min="0" max="100" value="0" aria-label="Explode distance"></div>
@@ -192,18 +191,20 @@ svg text{font-family:var(--f-mono)}
   <p class="note">A script loaded every component as a real 3D body and checked it against the case and every other part. It also moved each part along the path your hands will take during assembly.</p>
   <div class="verdict" id="verdict"></div>
   <div class="panel">
-    <h3>How far each part can move once assembled</h3>
-    <p class="note" style="margin-top:4px">Measured in 0.05 mm steps in every direction until it touches something. 0 means it is pressed against something in that direction.</p>
-    <div class="tbl" style="margin-top:10px"><table id="playTbl"><thead><tr><th>Part</th><th>Held by</th><th>Max wiggle</th><th></th></tr></thead><tbody></tbody></table></div>
+    <h3>How much room each taped part has</h3>
+    <p class="note" style="margin-top:4px">The parts are held by tape, so the case only has to leave room for them. This is how far each part can sit off its spot before it touches something, checked in 0.25 mm steps up to 3 mm. 0 means it touches a wall on purpose: the USB-C socket and the switch lever go through the wall there.</p>
+    <div class="tbl" style="margin-top:10px"><table id="playTbl"><thead><tr><th>Part</th><th>Where</th><th>Left / right</th><th>Front / back</th></tr></thead><tbody></tbody></table></div>
   </div>
   <div class="panel"><h3>Built from your measurements</h3><ul class="clean" style="margin-top:8px">
     <li>OLED board 72.5 × 44 mm, holes Ø3 mm, centres 2 mm from both edges</li>
     <li>Glass 62 × 39.5 mm, starting 6 mm from the pin edge and 2 mm from the long edge. It may be up to 5 mm tall: it pokes through the lid window, so the height doesn't matter</li>
-    <li>SuperMini 25 × 18 mm, board under 1 mm, USB-C sticking out up to 2 mm · battery 50 × 22, up to 7.5 mm thick (752248) · charger board 20 × 10 × 3 mm</li>
+    <li>SuperMini 25 × 18 mm, board under 1 mm, USB-C sticking out up to 2 mm · battery 50 × 22, up to 7.5 mm thick (752248)</li>
+    <li>TP4056 board 26.73 × 17.39 mm with its USB-C, board 0.92 mm, 4.13 mm at the USB-C · slide switch 8.55 × 3.73 × 3.58 mm · diode 1N5824 in heat-shrink, room 11 × 6 × 6 mm</li>
+    <li>Every part sits on 1 mm foam tape. Thicker or thinner tape is fine: the USB-C opening, the switch slot and the button holes leave about ±1 mm</li>
   </ul></div>
   <div class="callout"><b>Two things I assumed, check them before printing:</b><br>
   1. The OLED's pin header is cut so that it reaches at most <b>4 mm</b> below the board, plastic included (cut the pins about 1.5 mm past the black plastic). The tallest other part on the OLED back is ≤ 3.5 mm.<br>
-  2. The 3-pin socket on the charger board is at most 4 mm tall. That's taken from your photo.</div>
+  2. The first set of numbers you sent (8.55 × 3.73 × 3.58 mm) is the slide switch. I assumed its lever is about 4 mm long, the usual size. It must be at least 3 mm to reach through the 2 mm wall.</div>
 </section>
 
 <section aria-labelledby="hbat">
@@ -229,7 +230,7 @@ svg text{font-family:var(--f-mono)}
       <div class="note mono" id="draw"></div>
       <div class="bar" id="bar"></div>
       <div class="legend" id="legend"></div>
-      <p class="note">On USB it runs indefinitely. Charging goes through the same USB-C cable. It depends on your charger board; these boards usually charge at 0.5–1 A, so about <b id="chg">1.5–2.5 h</b>.</p>
+      <p class="note">On USB it runs indefinitely. Charging goes through the same USB-C cable. Your TP4056 board charges at 1 A, so empty to full takes about <b id="chg">1.5 h</b>. Its red LED is on while charging; the other one lights up when it's full.</p>
     </div>
   </div>
   <div class="tbl panel"><table>
@@ -322,7 +323,7 @@ svg text{font-family:var(--f-mono)}
       <g>
         <rect x="290" y="414" width="20" height="22" rx="3" fill="var(--panel)" stroke="var(--ink)"/>
         <path d="M294 430 L306 419" stroke="var(--ink)" stroke-width="1.6"/>
-        <text x="284" y="440" text-anchor="end" font-size="8.5" fill="var(--muted)">switch SS12D00</text>
+        <text x="284" y="440" text-anchor="end" font-size="8.5" fill="var(--muted)">slide switch</text>
       </g>
       <!-- diode: triangle points left = current flows toward the 5V pin; bar = stripe -->
       <path d="M286 393 V407 L266 400 Z" fill="#f08c00" stroke="var(--ink)" stroke-width="1"/>
@@ -331,16 +332,16 @@ svg text{font-family:var(--f-mono)}
       <use href="#gnd" x="140" y="496"/>
       <!-- charger board -->
       <rect x="160" y="450" width="180" height="80" rx="6" fill="#2f8a4c" stroke="var(--ink)" stroke-width="1.4"/>
-      <text x="168" y="520" font-size="11" font-weight="600" fill="#ffffff">Charger board</text>
+      <text x="168" y="520" font-size="11" font-weight="600" fill="#ffffff">TP4056 board</text>
       <g font-size="9.5" fill="#ffffff">
-        <text x="168" y="466">5 V IN +</text><text x="166" y="494">OUT − (GND)</text><text x="276" y="466">OUT +</text>
+        <text x="168" y="466">IN +</text><text x="166" y="494">OUT − (GND)</text><text x="276" y="466">OUT +</text>
         <text x="282" y="522">B+</text><text x="304" y="522">B−</text>
       </g>
       <g fill="#f1c40f"><circle cx="185" cy="450" r="3"/><circle cx="160" cy="490" r="3"/><circle cx="300" cy="450" r="3"/><circle cx="292" cy="530" r="3"/><circle cx="312" cy="530" r="3"/></g>
       <!-- battery -->
       <rect x="230" y="566" width="110" height="44" rx="6" fill="#c3c7cf" stroke="var(--ink)" stroke-width="1.4"/>
       <text x="285" y="585" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d1f24">LiPo 1000 mAh</text>
-      <text x="285" y="600" text-anchor="middle" font-size="9" fill="#1d1f24">already wired</text>
+      <text x="285" y="600" text-anchor="middle" font-size="9" fill="#1d1f24">red → B+ · black → B−</text>
       <!-- notes -->
       <g font-size="9" fill="var(--muted)">
         <text x="10" y="446">USB-C cable:</text>
@@ -364,9 +365,10 @@ svg text{font-family:var(--f-mono)}
       <tr><td>OLED CS</td><td class="num">GPIO5</td></tr>
       <tr><td>Button A</td><td class="num">GPIO0 (other leg → GND)</td></tr>
       <tr><td>Button B</td><td class="num">GPIO1 (other leg → GND)</td></tr>
-      <tr><td>Charger 5 V IN +</td><td class="num">5V</td></tr>
-      <tr><td>Charger OUT − (its ground)</td><td class="num">GND</td></tr>
-      <tr><td>Charger OUT + → switch → diode → stripe end</td><td class="num">5V</td></tr>
+      <tr><td>TP4056 IN + (pad marked + next to its USB-C)</td><td class="num">5V</td></tr>
+      <tr><td>TP4056 OUT − (its ground)</td><td class="num">GND</td></tr>
+      <tr><td>TP4056 OUT + → switch → diode → stripe end</td><td class="num">5V</td></tr>
+      <tr><td>Battery red / black</td><td class="num">TP4056 B+ / B−</td></tr>
       </tbody></table>
       <p class="note" style="margin-top:8px">I picked the pins so no wires cross. The firmware will use exactly these pins.</p></div>
     <div class="panel"><h3>Why a diode, not a plain wire</h3>
@@ -374,14 +376,15 @@ svg text{font-family:var(--f-mono)}
       <p class="note" style="margin-top:6px">The diode is a one-way valve: the battery can feed the box, but USB can never push current back into the battery. The charger board alone decides how the battery is charged.</p>
       <p class="note" style="margin-top:6px"><b>Switch:</b> OFF disconnects the battery from the box, but charging still works. For charging from a USB-C-to-USB-C charger or a laptop, and for uploading, switch it OFF. If you forget, nothing dangerous happens, because the diode still protects the battery.</p>
     </div>
-    <div class="panel"><h3>Find the charger pads</h3><div class="panel"><h3>Find the charger pads</h3>
-      <p class="note" style="margin-top:6px">Your board has B+/B− (battery), C+/C−, a micro-USB and a 3-pin socket. Find out which is which with a multimeter:</p>
+    <div class="panel"><h3>The TP4056 pads</h3>
+      <p class="note" style="margin-top:6px">Every pad is labelled on the board:</p>
       <ul class="clean" style="margin-top:6px;font-size:.9rem">
-        <li><b>OUT +:</b> with nothing plugged in, the pad that shows 3.7–4.2 V to ground. Usually C+ or a socket pin. If only B+ shows it, use B+.</li>
-        <li><b>5 V IN +:</b> the micro-USB's 5 V pin. It's the outer pin of the 5 small pins, and you can solder a wire to its leg on the board. If a C pad shows about 5 V when a charger is plugged into the micro-USB, use that pad instead.</li>
-        <li><b>OUT − (GND):</b> use the beep (continuity) test. If the board has protection, its output minus is NOT the same as B−. Use the pad that is the board's output minus, not B− directly.</li>
+        <li><b>+ and −</b> next to its USB-C: the 5 V input. Only <b>+</b> needs a wire, to the SuperMini 5V pin. The − is the same as OUT−.</li>
+        <li><b>B+ / B−</b>: the battery. Red to B+, black to B−. Unsolder the battery from your old charger board first, one wire at a time, so the two wires never touch.</li>
+        <li><b>OUT+</b>: battery power after the protection, to the switch.</li>
+        <li><b>OUT−</b>: the ground for the whole box, to a SuperMini GND pin. Not B−: the protection switches the minus side, so B− would skip it.</li>
       </ul>
-      <p class="note" style="margin-top:6px">Send me the readings if you're unsure and I'll point to the exact pad.</p>
+      <p class="note" style="margin-top:6px">Its own USB-C stays unused inside the box. Everything goes through the SuperMini's USB-C.</p>
     </div>
   </div>
 </section>
@@ -389,18 +392,17 @@ svg text{font-family:var(--f-mono)}
 <section aria-labelledby="hbuild">
   <h2 id="hbuild">Build order</h2>
   <div class="panel"><ol class="steps" id="steps"></ol>
-  <p class="note" style="margin-top:10px">Before step 1: pull the black plastic strip off the SuperMini’s pin header and cut the pins flush. Cut the OLED’s pins about 1.5 mm past their plastic. Then solder all the wires. Thin wire stripped from your jumper wires works fine. Keep each wire just long enough to reach.</p></div>
+  <p class="note" style="margin-top:10px">Before step 1: pull the black plastic strip off the SuperMini’s pin header and cut the pins flush. Cut the OLED’s pins about 1.5 mm past their plastic. Then solder all the wires. Thin wire stripped from your jumper wires works fine. Keep each wire just long enough to reach. Solder the SuperMini's wires from the top side, so its bottom stays flat for the tape. Solder the switch's wires to its pins and mount it upside down: the pins point up, into the free space under the OLED. Test everything on the table before taping it in.</p></div>
 </section>
 
 <section aria-labelledby="hbom">
   <h2 id="hbom">Shopping list</h2>
   <div class="panel tbl"><table>
     <thead><tr><th>Qty</th><th>Part</th><th>Notes</th></tr></thead><tbody>
-    <tr><td class="num">✓</td><td>ESP32-C3 SuperMini, 2.42″ OLED, LiPo with charger board</td><td>You already have these</td></tr>
+    <tr><td class="num">✓</td><td>ESP32-C3 SuperMini, 2.42″ OLED, LiPo, TP4056 USB-C board, slide switch, diode 1N5824</td><td>You already have these</td></tr>
     <tr><td class="num">4</td><td>M2 × 10 machine screws, countersunk (to buy; M2×8 also works)</td><td>Normal blunt-end screws, no nuts. They cut their own thread in the 1.7 mm holes in the posts. Tighten gently</td></tr>
-    <tr><td class="num">1</td><td>Slide switch SS12D00 (lever 4 mm)</td><td>On/off. It sits in a slot in the right wall</td></tr>
     <tr><td class="num">2</td><td>Tactile button 6 × 6 × 5 mm, 4 legs</td><td>The cheapest kind</td></tr>
-    <tr><td class="num">1</td><td>Schottky diode 1N5817 (or 1N5819 / SS14)</td><td>Needed. Without it, USB would push current straight into the battery. 1N5817 has wire legs and is the easiest to solder</td></tr>
+    <tr><td class="num">1</td><td>Double-sided foam tape, about 1 mm thick</td><td>Holds every part to the floor. A small roll is plenty</td></tr>
     <tr><td class="num">—</td><td>Wire</td><td>Strip your jumper wires</td></tr>
     <tr><td class="num">—</td><td>3D print (3 files)</td><td>About 240 som at your service</td></tr>
     </tbody></table></div>
@@ -428,42 +430,48 @@ svg text{font-family:var(--f-mono)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (function(){
+const load = name => (window.__DATA && window.__DATA[name]) ? Promise.resolve(window.__DATA[name]) : fetch(name).then(r=>r.json());
+const noGL = msg => { ["loading","ploading"].forEach(id=>{ const e=document.getElementById(id); if(e){ e.hidden=false; e.textContent=msg; } }); };
 // ---------------- parts (assembled positions, mm, Z up) ----------------
 const CASE = {col:"#b9a4e8"};
 const P = [
  // file, group, colour, metal?, explode vector
  ["base","case","CASE",0,[0,0,0]], ["lid","lid","CASE",0,[0,0,30]], ["caps","caps","#f7f7f4",0,[0,9,0]],
- ["snaps","snaps","#ff8a00",0,[0,0,0]],
+ ["tape","tape","#e9e4cf",0,[0,0,3]],
  ["oled_pcb","oled","#2b5fb8",0,[0,0,20]], ["oled_glass","oled","#121419",2,[0,0,20]], ["oled_back","oled","#262626",0,[0,0,20]],
  ["oled_hdr","oled","#1d1d1d",0,[0,0,20]],
  ["mcu_pcb","mcu","#1a1a1a",0,[-6,0,10]], ["mcu_pads","mcu","#d4a84b",1,[-6,0,10]], ["mcu_usb","mcu","#c9cdd2",1,[-6,0,10]],
  ["mcu_chip","mcu","#2e2e2e",0,[-6,0,10]], ["mcu_parts","mcu","#c9cdd2",1,[-6,0,10]],
- ["battery","bat","#c3c7cf",1,[0,-4,12]], ["bat_foam","bat","#2e2e2e",0,[0,-4,15]],
- ["cb_pcb","cb","#2f8a4c",0,[6,0,6]], ["cb_usb","cb","#c9cdd2",1,[6,0,6]], ["cb_sw","cb","#1b1b1b",0,[6,0,6]],
- ["cb_chips","cb","#1b1b1b",0,[6,0,6]],
+ ["battery","bat","#c3c7cf",1,[0,-4,12]],
+ ["tp_pcb","cb","#1f4fb0",0,[2,0,8]], ["tp_pads","cb","#d4a84b",1,[2,0,8]], ["tp_usb","cb","#c9cdd2",1,[2,0,8]],
+ ["tp_chips","cb","#1b1b1b",0,[2,0,8]],
  ["buttons_body","btn","#222",0,[0,4,6]], ["buttons_top","btn","#c9cdd2",1,[0,4,6]], ["buttons_stem","btn","#3a3a3a",0,[0,4,6]],
  ["diode","dio","#e08a2c",0,[0,0,8]], ["screws","screws","#a7adb5",1,[0,0,40]],
  ["buttons_legs","btn","#c9cdd2",1,[0,4,6]], ["sw_body","sw","#222",0,[6,0,6]], ["sw_lever","sw","#e6e6e6",0,[6,0,6]],
+ ["sw_pins","sw","#c9cdd2",1,[6,0,6]],
 ];
 const GROUP = {
- case:["Case base","Holds everything. Printed open side up."],
+ case:["Case base","Hollow: walls, floor, 4 screw posts and the cut-outs. Printed open side up."],
+ tape:["Foam tape pads","About 1 mm double-sided foam tape. It holds every part to the floor."],
  lid:["Lid","Held by the 4 screws. Its skirt drops inside the walls; the glass shows through the window."],
  caps:["Button caps","Printed. The flange sits inside the wall and the plunger sticks out 1 mm."],
- snaps:["Snap clips","Flexible hooks and nubs that click over the parts."],
  oled:["M242OLED 2.42″ display","72.5 × 44 mm board, clamped by the 4 screws between the posts and the lid."],
- mcu:["ESP32-C3 SuperMini","23 × 18 mm. Its USB-C socket sits in a wall pocket under a lip."],
- bat:["Your 1000 mAh LiPo","50 × 22 × 7 mm, in a pocket along the front wall."],
- cb:["Your charger board","20 × 10 mm, hidden inside. It charges the battery from the SuperMini's USB-C."],
- btn:["6 × 6 tactile buttons","Pressed sideways through the back wall."],
- dio:["Diode (SS14)","Lets the battery feed the 5 V pin, but never the other way."],
+ mcu:["ESP32-C3 SuperMini","25 × 18 mm, on tape. Its USB-C socket sits in the left-wall opening."],
+ bat:["Your 1000 mAh LiPo","50 × 22 × 7.5 mm, on tape along the front wall."],
+ cb:["TP4056 charger board","26.7 × 17.4 mm, on tape. Charges and protects the battery; fed from the SuperMini's USB-C. Its own USB-C is not used."],
+ btn:["6 × 6 tactile buttons","On tape, pressed sideways through the back wall by the printed caps."],
+ dio:["Diode 1N5824","In heat-shrink, on tape. Lets the battery feed the 5 V pin, but never the other way."],
  screws:["4 × M2×10 machine screws","Countersunk, blunt end. Through the lid and the OLED; they cut their own thread in the posts."],
- sw:["Slide switch SS12D00","On/off. Its lever sticks out of the right wall."],
+ sw:["Slide switch","8.55 × 3.73 × 3.58 mm, upside down on tape (pins up). Its lever sticks out of the right wall."],
 };
-const STEPS = [["case"],["mcu"],["cb"],["sw"],["dio"],["bat"],["bat"],["caps"],["btn"],["oled"],["lid"],["screws"]];
+const STEPS = [["case"],["tape"],["mcu"],["cb"],["sw"],["dio"],["bat"],["caps"],["btn"],["oled"],["lid"],["screws"]];
 const STEP_NAMES = ["Empty base"];
 
 const cv = document.getElementById("view");
-const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true}); }
+catch(e){ noGL("This browser can't show 3D (WebGL is off). Everything else on the page still works. Try opening the link in Chrome or Safari."); }
+if (!renderer) renderer = {setPixelRatio(){}, getPixelRatio(){return 1;}, setSize(){}, render(){}, dead:true};
 renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
 renderer.localClippingEnabled = true;
 renderer.outputEncoding = THREE.sRGBEncoding;
@@ -510,13 +518,13 @@ function addScreen(){
   const g = new THREE.PlaneGeometry(55.01,27.49);
   const m = new THREE.MeshBasicMaterial({map:tex, clippingPlanes:[clip]});
   m.toneMapped = false;
-  const s = new THREE.Mesh(g,m); s.position.set(39.3,24.05,18.51);
+  const s = new THREE.Mesh(g,m); s.position.set(39.3,24.05,18.91);
   s.userData.group="oled"; scene.add(s);
   meshes.push({mesh:s, group:"oled", ex:new THREE.Vector3(0,0,20), base:s.position.clone()});
 }
 addScreen();
 
-fetch("parts.json").then(r=>r.json()).then(data=>{
+load("parts.json").then(data=>{
  P.forEach(([f,grp,col,metal,ex])=>{
     const d = data[f]; if(!d) return;
     const geo = new THREE.BufferGeometry();
@@ -534,13 +542,13 @@ fetch("parts.json").then(r=>r.json()).then(data=>{
     scene.add(m);
     meshes.push({mesh:m, group:grp, ex:new THREE.Vector3(...ex), base:new THREE.Vector3()});
  });
- document.getElementById("loading").hidden=true; apply();
+ if (!renderer.dead) document.getElementById("loading").hidden=true; apply();
 }).catch(()=>{ document.getElementById("loading").textContent="Couldn't load the 3D parts. Reload the page to try again."; });
 
 // --------------- state ---------------
 const st = {xray:false, nolid:false, snaps:false, explode:0, cut:"off", cutPos:45, step:11, hidden:new Set(), anim:null};
 const chipsEl = document.getElementById("partChips");
-["oled","mcu","bat","cb","sw","btn","dio","screws"].forEach(g=>{
+["oled","mcu","bat","cb","sw","btn","dio","tape","screws"].forEach(g=>{
   const b=document.createElement("button"); b.className="chip"; b.textContent=GROUP[g][0].replace(" + foam pad","");
   b.setAttribute("aria-pressed","true");
   b.onclick=()=>{ if(st.hidden.has(g)) st.hidden.delete(g); else st.hidden.add(g); b.setAttribute("aria-pressed", String(!st.hidden.has(g))); apply(); };
@@ -570,7 +578,7 @@ function apply(){
   clip.constant = 1e5;
   const cl = document.getElementById("cutLbl");
   if (st.cut!=="off"){
-    const ax = {x:[0,77.1,new THREE.Vector3(-1,0,0)], y:[0,48.6,new THREE.Vector3(0,-1,0)], z:[0,18.7,new THREE.Vector3(0,0,-1)]}[st.cut];
+    const ax = {x:[0,77.1,new THREE.Vector3(-1,0,0)], y:[0,48.6,new THREE.Vector3(0,-1,0)], z:[0,19.1,new THREE.Vector3(0,0,-1)]}[st.cut];
     const v = ax[0] + (ax[1]-ax[0])*st.cutPos/100;
     clip.normal.copy(ax[2]); clip.constant = v;
     cl.textContent = st.cut+" = "+v.toFixed(1)+" mm";
@@ -579,10 +587,9 @@ function apply(){
 function press(id, on){ document.getElementById(id).setAttribute("aria-pressed", String(on)); }
 document.getElementById("vXray").onclick=()=>{ st.xray=!st.xray; press("vXray",st.xray); apply(); };
 document.getElementById("vNoLid").onclick=()=>{ st.nolid=!st.nolid; press("vNoLid",st.nolid); apply(); };
-document.getElementById("vSnaps").onclick=()=>{ st.snaps=!st.snaps; press("vSnaps",st.snaps); apply(); };
 document.getElementById("vAssembled").onclick=()=>{ Object.assign(st,{xray:false,nolid:false,snaps:false,explode:0,cut:"off",step:11});
   st.hidden.clear(); chipsEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","true"));
-  ["vXray","vNoLid","vSnaps"].forEach(i=>press(i,false)); document.getElementById("explode").value=0; document.getElementById("step").value=11;
+  ["vXray","vNoLid"].forEach(i=>press(i,false)); document.getElementById("explode").value=0; document.getElementById("step").value=11;
   setCut("off"); showStep(); apply(); };
 document.getElementById("vReset").onclick=resetCam;
 document.getElementById("explode").oninput=e=>{ st.explode=+e.target.value; apply(); };
@@ -665,24 +672,21 @@ function calc(){
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", calc);
 
 // --------------- fit-check data ---------------
-fetch("checks.json").then(r=>r.json()).then(d=>{
+load("checks.json").then(d=>{
   checks = d; showStep();
   const hard = d.overlaps.filter(o=>!o.ok).length;
   const asmOk = d.assembly.filter(a=>a.ok).length;
-  const maxPlay = Math.max(...d.play.flatMap(r=>["+X","-X","+Y","-Y","+Z","-Z"].map(k=>typeof r[k]==="number"?r[k]:9)));
+
   $("verdict").innerHTML = [
     [hard===0, hard===0?"0":hard, "collisions between parts in the finished box"],
     [asmOk===d.assembly.length, asmOk+"/"+d.assembly.length, "assembly steps with a clear path"],
-    [maxPlay<=0.5, maxPlay.toFixed(2)+" mm", "largest wiggle of any part"],
+    [true, d.room.length+" parts", "on tape, each with room around it"],
     [d.print.every(p=>p.watertight), d.print.length+" files", "printable, watertight, no supports"],
   ].map(([ok,n,t])=>'<div class="v'+(ok?"":" warn")+'"><span class="n mono">'+n+'</span><span>'+t+'</span></div>').join("");
   const tb = document.querySelector("#playTbl tbody");
-  tb.innerHTML = d.play.map(r=>{
-    const vals = ["+X","-X","+Y","-Y","+Z","-Z"].map(k=>typeof r[k]==="number"?r[k]:9);
-    const mx = Math.max(...vals);
-    return "<tr><td>"+r.part+"</td><td>"+r.held_by+"</td><td class='num'>"+mx.toFixed(2)+" mm</td><td>"+(mx<=0.5?"<span class='pill'>locked</span>":"<span class='pill warn'>loose</span>")+"</td></tr>";
-  }).join("");
-  $("steps").innerHTML = d.assembly.map(a=>"<li><b>"+a.part+".</b> "+a.how+(a.snap_steps?" <span class='pill'>clicks in</span>":"")+"</li>").join("");
+  const mm = v => (v>=3 ? "3+" : v.toFixed(2).replace(/0$/,""));
+  tb.innerHTML = d.room.map(r=>"<tr><td>"+r.part+"</td><td>"+r.where+"</td><td class='num'>"+mm(r["-X"])+" / "+mm(r["+X"])+" mm</td><td class='num'>"+mm(r["-Y"])+" / "+mm(r["+Y"])+" mm</td></tr>").join("");
+  $("steps").innerHTML = d.assembly.map(a=>"<li><b>"+a.part+".</b> "+a.how+"</li>").join("");
   const how = {"case_base.stl":"open side up","case_lid.stl":"display side down","button_caps_x2.stl":"flanges down (both caps in one file)"};
   document.querySelector("#printTbl tbody").innerHTML = d.print.map(p=>"<tr><td class='num'>"+p.file+"</td><td class='num'>"+p.size.join(" × ")+"</td><td>"+how[p.file]+"</td></tr>").join("");
 }).catch(()=>{ $("verdict").innerHTML='<p class="note">Couldn\'t load the check results. Reload the page to try again.</p>'; });
@@ -690,7 +694,7 @@ fetch("checks.json").then(r=>r.json()).then(d=>{
 // --------------- print-file viewer ---------------
 const PINFO = {
   case_base:{name:"Case base", qty:1, place:"Open side up, flat bottom on the bed.",
-    what:"Holds all the electronics. Inside you can see the USB-C opening with a lip above it in the left wall, the SuperMini cradle with 2 hooks, the battery pocket along the front wall, the charger pocket and the power-switch slot in the right wall, the 2 button pockets in the back wall, and the 4 posts for the OLED. Each post has a 1.7 mm hole for an M2×10 screw. The post above the SuperMini hangs from the corner walls."},
+    what:"A hollow box: walls, a flat floor for the tape pads, the USB-C opening in the left wall, the switch-lever slot in the right wall, the 2 button holes in the back wall, and the 4 posts for the OLED. Each post has a 1.7 mm hole for an M2×10 screw. The post above the SuperMini hangs from the corner walls, so the board can slide under it."},
   case_lid:{name:"Lid", qty:1, place:"Display side DOWN on the bed (shown that way).",
     what:"A frame around the glass. The 4 corner holes are countersunk for the M2 machine screws. Underneath are 4 short posts that press the OLED down, and a thin skirt that drops inside the base walls. Tap 'Show upside down' to see it as it sits on the box."},
   button_caps_x2:{name:"Button caps", qty:1, place:"Square flanges down. The file already contains both caps.",
@@ -698,6 +702,7 @@ const PINFO = {
 };
 (function(){
   const cv2 = document.getElementById("pview");
+  if (renderer.dead) return;
   const r2 = new THREE.WebGLRenderer({canvas:cv2, antialias:true, alpha:true});
   r2.setPixelRatio(Math.min(window.devicePixelRatio,2)); r2.outputEncoding = THREE.sRGBEncoding;
   const sc = new THREE.Scene(); const cm = new THREE.PerspectiveCamera(35,1,1,3000); cm.up.set(0,0,1);
@@ -757,7 +762,7 @@ const PINFO = {
   function sz(){ const w=cv2.clientWidth, h=cv2.clientHeight, pr=r2.getPixelRatio();
     if (cv2.width!==Math.round(w*pr)||cv2.height!==Math.round(h*pr)){ r2.setSize(w,h,false); cm.aspect=w/h; cm.updateProjectionMatrix(); } }
   (function lp(){ sz(); oc.update(); r2.render(sc,cm); requestAnimationFrame(lp); })();
-  fetch("print.json").then(r=>r.json()).then(d=>{ data=d; document.getElementById("ploading").hidden=true; sz(); show(); })
+  load("print.json").then(d=>{ data=d; document.getElementById("ploading").hidden=true; sz(); show(); })
     .catch(()=>{ document.getElementById("ploading").textContent="Couldn't load the print files. Reload the page to try again."; });
 })();
 })();

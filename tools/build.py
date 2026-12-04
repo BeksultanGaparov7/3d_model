@@ -10,11 +10,11 @@ import trimesh
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCAD = os.path.join(ROOT, "case.scad")
 
-COMPONENTS = ["base", "base_nosnap", "snaps", "lid", "screws", "caps",
+COMPONENTS = ["base", "lid", "screws", "caps", "tape",
               "oled_pcb", "oled_glass", "oled_back", "oled_hdr",
-              "mcu_pcb", "mcu_pads", "mcu_usb", "mcu_chip", "mcu_parts", "battery", "bat_foam",
-              "cb_pcb", "cb_usb", "cb_sw", "cb_chips",
-              "buttons_body", "buttons_top", "buttons_stem", "buttons_legs", "diode", "sw_body", "sw_lever"]
+              "mcu_pcb", "mcu_pads", "mcu_usb", "mcu_chip", "mcu_parts", "battery",
+              "tp_pcb", "tp_pads", "tp_usb", "tp_chips",
+              "buttons_body", "buttons_top", "buttons_stem", "buttons_legs", "diode", "sw_body", "sw_lever", "sw_pins"]
 PRINT = {"case_base": "base", "case_lid": "lid", "button_caps_x2": "caps_print"}
 
 
@@ -30,6 +30,8 @@ def export(name, out, fn=40):
 
 
 def main():
+    import shutil
+    shutil.rmtree(os.path.join(ROOT, "parts"), ignore_errors=True)   # drop meshes of removed parts
     os.makedirs(os.path.join(ROOT, "parts"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "stl"), exist_ok=True)
     jobs = [(c, os.path.join(ROOT, "parts", c + ".stl")) for c in COMPONENTS]

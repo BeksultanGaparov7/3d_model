@@ -8,125 +8,97 @@
    "note": "screw cuts its thread into the 1.7 mm hole (intended)"
   }
  ],
- "play": [
+ "room": [
   {
    "part": "ESP32-C3 SuperMini",
-   "held_by": "board edge on the wall + lip over USB-C socket + back stop + 2 snap hooks",
-   "+X": 0.2,
+   "where": "USB-C socket in the wall opening",
+   "+X": 0.5,
    "-X": 0.0,
-   "+Y": 0.15,
-   "-Y": 0.15,
-   "+Z": 0.1,
-   "-Z": 0.0
+   "+Y": 1.0,
+   "-Y": 2.0
   },
   {
    "part": "LiPo battery",
-   "held_by": "3-wall pocket + case wall; foam pad under the OLED",
-   "+X": 0.3,
-   "-X": 0.3,
-   "+Y": 0.3,
-   "-Y": 0.3,
-   "+Z": 0.0,
-   "-Z": 0.0
+   "where": "front wall",
+   "+X": 2.5,
+   "-X": 0.5,
+   "+Y": 2.25,
+   "-Y": 0.25
   },
   {
-   "part": "Charger board",
-   "held_by": "micro-USB against the wall, side walls, ramp catch, 2 snap nubs",
-   "+X": 0.2,
-   "-X": 0.15,
-   "+Y": 0.15,
-   "-Y": 0.15,
-   "+Z": 0.05,
-   "-Z": 0.0
+   "part": "TP4056 board",
+   "where": "between SuperMini and buttons",
+   "+X": 0.5,
+   "-X": 0.5,
+   "+Y": 2.0,
+   "-Y": 2.5
   },
   {
    "part": "Tactile buttons",
-   "held_by": "pocket walls + centre back stop + snap nubs",
+   "where": "behind the caps",
    "+X": 0.25,
-   "-X": 0.25,
-   "+Y": 0.0,
-   "-Y": 0.0,
-   "+Z": 0.05,
-   "-Z": 0.0
+   "-X": 0.5,
+   "+Y": 0.25,
+   "-Y": 3.0
   },
   {
    "part": "Slide switch",
-   "held_by": "pocket + lever slot + snap nubs + ramp catch",
+   "where": "lever in the wall slot",
    "+X": 0.0,
-   "-X": 0.15,
-   "+Y": 0.15,
-   "-Y": 0.15,
-   "+Z": 0.05,
-   "-Z": 0.0
+   "-X": 1.75,
+   "+Y": 1.5,
+   "-Y": 1.0
   },
   {
-   "part": "Button caps",
-   "held_by": "flange inside wall; switch behind it",
-   "+X": 0.15,
-   "-X": 0.15,
-   "+Y": 0.0,
-   "-Y": 0.3,
-   "+Z": 0.15,
-   "-Z": 0.15
-  },
-  {
-   "part": "OLED module",
-   "held_by": "4 M2 screws through its holes; clamped between posts and lid",
-   "+X": 0.0,
-   "-X": 0.0,
-   "+Y": 0.0,
-   "-Y": 0.0,
-   "+Z": 0.0,
-   "-Z": 0.0
+   "part": "Diode",
+   "where": "front-right corner",
+   "+X": 3.0,
+   "-X": 2.5,
+   "+Y": 3.0,
+   "-Y": 3.0
   }
  ],
  "assembly": [
   {
    "step": 1,
-   "part": "ESP32-C3 SuperMini",
-   "how": "Tilt the board ~25\u00b0, push its USB-C socket into the opening under the lip, press the back end down until the 2 hooks click.",
+   "part": "Tape pads",
+   "how": "Stick ~1 mm double-sided foam tape on the floor where each part goes (the grey pads).",
    "hard_collisions": 0,
-   "snap_steps": 12,
    "ok": true
   },
   {
    "step": 2,
-   "part": "Charger board",
-   "how": "Lower it 2 mm away from the right wall, then push it against the wall: it clicks over the ramp and under 2 nubs.",
+   "part": "ESP32-C3 SuperMini",
+   "how": "Lower it about 6 mm away from the left wall, slide it under the corner post until its USB-C socket sits in the opening and the board touches the wall, then press it onto the tape.",
    "hard_collisions": 0,
-   "snap_steps": 22,
    "ok": true
   },
   {
    "step": 3,
-   "part": "Slide switch",
-   "how": "Lower it 4.5 mm away from the right wall, push the lever out through the slot; it clicks over the ramp.",
+   "part": "TP4056 board",
+   "how": "Press it onto its tape pad, its USB-C end towards the SuperMini.",
    "hard_collisions": 0,
-   "snap_steps": 21,
    "ok": true
   },
   {
    "step": 4,
-   "part": "Diode",
-   "how": "Lay the diode (in heat-shrink) in the free space in the middle.",
+   "part": "Slide switch",
+   "how": "Upside down (pins up). Hold it 5 mm from the right wall, push the lever out through the slot, press it down onto the tape.",
    "hard_collisions": 0,
-   "snap_steps": 0,
    "ok": true
   },
   {
    "step": 5,
-   "part": "LiPo battery",
-   "how": "Lay the battery in its pocket along the front wall.",
+   "part": "Diode",
+   "how": "Diode in heat-shrink, on its tape pad in the front-right corner.",
    "hard_collisions": 0,
-   "snap_steps": 0,
    "ok": true
   },
   {
    "step": 6,
-   "part": "Foam pad",
-   "how": "Stick a 1 mm foam pad on top of the battery (yours already has one).",
+   "part": "LiPo battery",
+   "how": "Press the battery onto its tape along the front wall.",
    "hard_collisions": 0,
-   "snap_steps": 0,
    "ok": true
   },
   {
@@ -134,15 +106,13 @@
    "part": "Button caps",
    "how": "Drop each cap inside the back wall and push its plunger out through the hole.",
    "hard_collisions": 0,
-   "snap_steps": 0,
    "ok": true
   },
   {
    "step": 8,
    "part": "Tactile buttons",
-   "how": "Press each 6\u00d76 switch down into its pocket behind the cap; nubs click over it.",
+   "how": "Press each 6\u00d76 button onto its tape right behind its cap (plunger towards the cap).",
    "hard_collisions": 0,
-   "snap_steps": 12,
    "ok": true
   },
   {
@@ -150,7 +120,6 @@
    "part": "OLED module",
    "how": "Lay the OLED glass-up on the 4 posts, holes over the posts.",
    "hard_collisions": 0,
-   "snap_steps": 0,
    "ok": true
   },
   {
@@ -158,7 +127,6 @@
    "part": "Lid",
    "how": "Put the lid on; its skirt drops inside the walls.",
    "hard_collisions": 0,
-   "snap_steps": 0,
    "ok": true
   },
   {
@@ -166,7 +134,6 @@
    "part": "M2 screws",
    "how": "Screw 4\u00d7 M2\u00d710 machine screws through the lid and the OLED into the posts. They cut their own thread: snug, not tight. Tip: cut the threads once in the empty case first.",
    "hard_collisions": 0,
-   "snap_steps": 0,
    "ok": true
   }
  ],
@@ -178,10 +145,10 @@
    "size": [
     77.1,
     48.6,
-    17.1
+    17.5
    ],
-   "volume_cm3": 15.3,
-   "overhang_mm2": 92.5
+   "volume_cm3": 14.51,
+   "overhang_mm2": 68.0
   },
   {
    "file": "case_lid.stl",
@@ -211,6 +178,6 @@
  "dims": {
   "W": 77.1,
   "H": 48.6,
-  "T": 18.7
+  "T": 19.1
  }
 }
