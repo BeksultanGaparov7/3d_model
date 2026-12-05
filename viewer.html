@@ -251,7 +251,7 @@ svg text{font-family:var(--f-mono)}
     <h3>Every connection</h3>
     <p class="note" style="margin-top:4px">Each line is one wire. <b>Black wires are minus (GND).</b> All of them end at the GND pin of the SuperMini; a dot means the wires are joined there. Where a wire hops over another with a little bump, they are not connected. The SuperMini is drawn from the top (chip side up) with its USB-C at the bottom, the same way the labels are printed on it.</p>
     <div class="wiring">
-    <svg viewBox="0 0 360 648" role="img" aria-label="Wiring diagram: OLED, buttons, charger board, battery and diode connected to the ESP32-C3 SuperMini">
+    <svg viewBox="0 0 360 648" role="img" aria-label="Wiring diagram: OLED, buttons, charger board, battery, diode, switch-sense resistors and capacitor connected to the ESP32-C3 SuperMini">
       <defs>
         <g id="gnd"><path d="M0 0 V6 M-7 6 H7 M-4.5 9 H4.5 M-2 12 H2" stroke="var(--ink)" stroke-width="1.5" fill="none"/></g>
       </defs>
@@ -310,7 +310,7 @@ svg text{font-family:var(--f-mono)}
       <!-- pin dots on SuperMini -->
       <g fill="#f1c40f">
         <circle cx="120" cy="150" r="3"/><circle cx="120" cy="178" r="3"/><circle cx="120" cy="262" r="3"/><circle cx="120" cy="290" r="3"/>
-        <circle cx="120" cy="318" r="3"/><circle cx="120" cy="346" r="3"/>
+        <circle cx="120" cy="318" r="3"/><circle cx="120" cy="346" r="3"/><circle cx="120" cy="234" r="3"/>
         <circle cx="220" cy="206" r="3"/><circle cx="220" cy="290" r="3"/><circle cx="220" cy="318" r="3"/><circle cx="220" cy="346" r="3"/>
       </g>
       <!-- power wires -->
@@ -333,9 +333,37 @@ svg text{font-family:var(--f-mono)}
       <!-- diode: triangle points left = current flows toward the 5V pin; bar = stripe -->
       <path d="M286 393 V407 L266 400 Z" fill="#f08c00" stroke="var(--ink)" stroke-width="1"/>
       <path d="M265 392 V408" stroke="var(--ink)" stroke-width="3"/>
-      <text x="266" y="391" font-size="8.5" fill="var(--muted)">diode</text>
+      <text x="240" y="413" font-size="8.5" fill="var(--muted)">diode</text>
       <circle cx="60" cy="318" r="3.5" fill="var(--ink)"/>
-      <text x="64" y="484" font-size="8.5" fill="var(--muted)">minus</text>
+      <text x="98" y="484" font-size="8.5" fill="var(--muted)">minus</text>
+      <!-- switch sense: R1 from the switched battery (diode end without stripe) to GPIO3, R2 from GPIO3 to GND -->
+      <g fill="none" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M300 400 V387 H254" stroke="#f08c00"/>
+        <path d="M230 387 H104 a4 4 0 0 0 -8 0 H85" stroke="#8b5a2b"/>
+        <path d="M120 234 H85 V258 a4 4 0 0 0 0 8 V286 a4 4 0 0 0 0 8 V314 a4 4 0 0 0 0 8 V387" stroke="#8b5a2b"/>
+        <path d="M85 387 V430" stroke="#8b5a2b"/>
+        <path d="M85 454 V490" stroke="var(--ink)"/>
+      </g>
+      <rect x="230" y="383" width="24" height="8" rx="1.5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.3"/>
+      <text x="242" y="380" text-anchor="middle" font-size="8.5" fill="var(--muted)">R1 47k</text>
+      <rect x="81" y="430" width="8" height="24" rx="1.5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.3"/>
+      <text x="78" y="440" text-anchor="end" font-size="8.5" fill="var(--muted)">R2</text>
+      <text x="78" y="451" text-anchor="end" font-size="8.5" fill="var(--muted)">47k</text>
+      <g fill="#8b5a2b"><circle cx="85" cy="387" r="3.5"/></g>
+      <circle cx="300" cy="400" r="3.5" fill="#f08c00"/>
+      <circle cx="85" cy="490" r="3.5" fill="var(--ink)"/>
+      <!-- C1: 470 uF electrolytic between 5V and GND; straight plate = plus -->
+      <g fill="none" stroke-width="2.2">
+        <path d="M140 420 V449" stroke="#e03131"/>
+        <path d="M140 459 V490" stroke="var(--ink)"/>
+        <path d="M131 449 H149" stroke="var(--ink)" stroke-width="2.4"/>
+        <path d="M131 457 Q140 452 149 457" stroke="var(--ink)" stroke-width="2.4"/>
+      </g>
+      <circle cx="140" cy="420" r="3.5" fill="#e03131"/>
+      <circle cx="140" cy="490" r="3.5" fill="var(--ink)"/>
+      <text x="152" y="447" font-size="9" font-weight="600" fill="var(--ink)">+</text>
+      <text x="128" y="443" text-anchor="end" font-size="8.5" fill="var(--muted)">C1</text>
+      <text x="128" y="466" text-anchor="end" font-size="8.5" fill="var(--muted)">470µF</text>
       <!-- charger board -->
       <rect x="160" y="450" width="180" height="80" rx="6" fill="#2f8a4c" stroke="var(--ink)" stroke-width="1.4"/>
       <text x="168" y="520" font-size="11" font-weight="600" fill="#ffffff">TP4056 board</text>
@@ -375,12 +403,17 @@ svg text{font-family:var(--f-mono)}
       <tr><td>TP4056 OUT − (its ground)</td><td class="num">GND</td></tr>
       <tr><td>TP4056 OUT + → switch → diode → stripe end</td><td class="num">5V</td></tr>
       <tr><td>Battery red / black</td><td class="num">TP4056 B+ / B−</td></tr>
+      <tr><td>R1 47 kΩ: from the diode end <b>without</b> stripe (after the switch)</td><td class="num">GPIO3</td></tr>
+      <tr><td>R2 47 kΩ: from GPIO3</td><td class="num">GND</td></tr>
+      <tr><td>C1 470 µF, 10 V or more: long leg (+)</td><td class="num">5V (short leg → GND)</td></tr>
       </tbody></table>
       <p class="note" style="margin-top:8px">I picked the pins so no wires cross. The firmware will use exactly these pins.</p></div>
     <div class="panel"><h3>Why a diode, not a plain wire</h3>
       <p class="note" style="margin-top:6px">On the SuperMini the 5V pin is the same wire as the USB-C plus. If the battery were wired to it directly, plugging in a cable would push 5 V straight into the battery, past the charger, at 1–3 A. A protection chip, if there is one, only reacts at 4.3 V, which is already too high. Then it switches on and off for as long as the cable is plugged in.</p>
       <p class="note" style="margin-top:6px">The diode is a one-way valve: the battery can feed the box, but USB can never push current back into the battery. The charger board alone decides how the battery is charged.</p>
-      <p class="note" style="margin-top:6px"><b>Switch:</b> OFF disconnects the battery from the box, but charging still works. For charging from a USB-C-to-USB-C charger or a laptop, and for uploading, switch it OFF. If you forget, nothing dangerous happens, because the diode still protects the battery.</p>
+      <p class="note" style="margin-top:6px"><b>Switch:</b> OFF disconnects the battery from the box, but charging still works. With a USB cable plugged in, the SuperMini is powered by the cable whatever the switch says: the 5V pin is the cable's plus. That is how this board is built.</p>
+      <p class="note" style="margin-top:6px"><b>R1 and R2</b> let the firmware see the switch. With the switch ON, GPIO3 reads half the battery voltage; with it OFF, 0. If the switch is OFF while USB is plugged in, the firmware turns the screen off and puts the chip to sleep, so the box looks off and only charges. The same reading tells the battery level: below about 3.45 V the firmware warns and goes to sleep, before the charger board's protection cuts out.</p>
+      <p class="note" style="margin-top:6px"><b>C1</b> holds the 5V pin steady on battery. The battery feeds the box through the switch, the diode and thin wires, and each short burst of current (Wi-Fi, the screen starting up) makes the voltage dip. Without C1 the chip can restart or freeze on battery. On USB it is not needed.</p>
     </div>
     <div class="panel"><h3>The TP4056 pads</h3>
       <p class="note" style="margin-top:6px">Every pad is labelled on the board:</p>
@@ -408,11 +441,13 @@ svg text{font-family:var(--f-mono)}
     <tr><td class="num">✓</td><td>ESP32-C3 SuperMini, 2.42″ OLED, LiPo, TP4056 USB-C board, slide switch, diode 1N5824</td><td>You already have these</td></tr>
     <tr><td class="num">4</td><td>M2 × 10 machine screws, countersunk (to buy; M2×8 also works)</td><td>Normal blunt-end screws, no nuts. They cut their own thread in the 1.7 mm holes in the posts. Tighten gently</td></tr>
     <tr><td class="num">2</td><td>Tactile button 6 × 6 × 5 mm, 4 legs</td><td>The cheapest kind</td></tr>
+    <tr><td class="num">2</td><td>Resistor 47 kΩ (any equal pair from 22 to 100 kΩ works)</td><td>R1, R2: let the firmware see the switch and the battery level</td></tr>
+    <tr><td class="num">1</td><td>Electrolytic capacitor 470 µF, 10 V or more (220–1000 µF works)</td><td>C1: keeps the voltage steady on battery</td></tr>
     <tr><td class="num">1</td><td>Double-sided foam tape, about 1 mm thick</td><td>Holds every part to the floor. A small roll is plenty</td></tr>
     <tr><td class="num">—</td><td>Wire</td><td>Strip your jumper wires</td></tr>
     <tr><td class="num">—</td><td>3D print (3 files)</td><td>About 240 som at your service</td></tr>
     </tbody></table></div>
-  <p class="note">With the switch OFF the box is fully off and the battery keeps its charge for months. Print the case in PETG if you can: the charger warms up a little while charging, and PETG handles warmth better than PLA.</p>
+  <p class="note">With the switch OFF and no cable, the box is fully off and the battery keeps its charge for months. Print the case in PETG if you can: the charger warms up a little while charging, and PETG handles warmth better than PLA.</p>
 </section>
 
 <section aria-labelledby="hprint">

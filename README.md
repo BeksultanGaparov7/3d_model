@@ -16,7 +16,7 @@ Outside size: **77.1 × 48.6 × 19.1 mm**.
 PLA or PETG, 0.2 mm layers, 3 walls, 20 % infill, no supports.
 
 ## Power
-USB-C → SuperMini 5V pin → TP4056 IN+. Battery → TP4056 B+/B−. TP4056 OUT+ → slide switch → 1N5824 diode (stripe to the 5V pin) → SuperMini 5V pin. Ground = TP4056 OUT− (not B−). The 5V pin is the USB-C VBUS itself, so the diode is required: without it, plugging in USB would push 5 V straight into the battery past the charger.
+USB-C → SuperMini 5V pin → TP4056 IN+. Battery → TP4056 B+/B−. TP4056 OUT+ → slide switch → 1N5824 diode (stripe to the 5V pin) → SuperMini 5V pin. Ground = TP4056 OUT− (not B−). Switch sense: R1 47 kΩ from the diode anode (switched battery) to GPIO3, R2 47 kΩ from GPIO3 to GND; the firmware sleeps when the switch is OFF even with USB plugged in, and reads the battery level. C1 470 µF from 5V (+) to GND keeps the rail steady on battery. The 5V pin is the USB-C VBUS itself, so the diode is required: without it, plugging in USB would push 5 V straight into the battery past the charger.
 
 OLED SPI: SCK GPIO4, MOSI GPIO10, RES GPIO7, DC GPIO6, CS GPIO5; buttons GPIO0/GPIO1 to GND.
 
