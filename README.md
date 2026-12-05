@@ -1,8 +1,8 @@
 # OLED Gift Box
 
-A 3D-printed case for an **ESP32-C3 SuperMini** (25 × 18 mm, USB-C sticking out up to 2 mm) and an **M242OLED 2.42" SSD1309 128×64 OLED** (72.5 × 44 mm board), with a 1000 mAh LiPo (752248, up to 7.5 mm thick), a **TP4056 USB-C charger/protection board** (26.73 × 17.39 × 4.13 mm), two 6×6 buttons, a slide switch (8.55 × 3.73 × 3.58 mm) and a 1N5824 diode.
+A 3D-printed case for an **ESP32-C3 SuperMini** (25 × 18 mm, USB-C sticking out 1 mm) and an **M242OLED 2.42" SSD1309 128×64 OLED** (72.5 × 44 mm board), with a 1000 mAh LiPo (752248, up to 7.5 mm thick), a **TP4056 USB-C charger/protection board** (26.73 × 17.39 × 4.13 mm), two 6×6 buttons, a slide switch (8.55 × 3.73 × 3.58 mm) and a 1N5824 diode.
 
-The case is **hollow**: no pockets or clips. Every part sits on a ~1 mm double-sided foam tape pad. The base keeps only the cut-outs (USB-C, switch lever, 2 button holes) and the 4 posts. Lid and OLED are held by 4 × M2×10 countersunk machine screws that cut their own thread in 1.7 mm holes (no nuts). One port: the SuperMini's USB-C (powers, charges, uploads).
+The SuperMini clicks into a cradle (rails, side guides, back stop with 2 snap hooks, front end 1 mm deep in a wall pocket); its USB-C socket (sticking out 1 mm) fills a hole of its own size + 0.3 mm. Every other part sits on a ~1 mm double-sided foam tape pad. Verified in PrusaSlicer for a 0.4 mm nozzle (`tools/slice.sh`). Lid and OLED are held by 4 × M2×10 countersunk machine screws that cut their own thread in 1.7 mm holes (no nuts). One port: the SuperMini's USB-C (powers, charges, uploads).
 
 Outside size: **77.1 × 48.6 × 19.1 mm**.
 

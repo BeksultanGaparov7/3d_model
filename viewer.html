@@ -113,7 +113,7 @@ svg text{font-family:var(--f-mono)}
 <header>
   <span class="eyebrow">Birthday build · ESP32-C3 SuperMini + 2.42″ OLED</span>
   <h1>OLED Gift Box</h1>
-  <p>A pocket-sized desk keepsake that plays animations on a 128×64 display. It runs on its own 1000 mAh battery, and one USB-C cable powers it, charges it and uploads code. This version is built around your measured parts: your M242OLED board, your SuperMini, your battery, the TP4056 charger board, your slide switch and the 1N5824 diode. The case is hollow inside: every part sits on a pad of double-sided foam tape, so nothing has to click in. Everything below comes from the same model as the print files.</p>
+  <p>A pocket-sized desk keepsake that plays animations on a 128×64 display. It runs on its own 1000 mAh battery, and one USB-C cable powers it, charges it and uploads code. This version is built around your measured parts: your M242OLED board, your SuperMini, your battery, the TP4056 charger board, your slide switch and the 1N5824 diode. The SuperMini clicks into its own cradle, with its USB-C socket in a hole the size of the socket. Everything else sits on pads of double-sided foam tape. Everything below comes from the same model as the print files.</p>
   <div class="specs">
     <span class="tag">Outside <b>77.1 × 48.6 × 19.1 mm</b></span>
     <span class="tag">Battery <b>1000 mAh</b></span>
@@ -198,9 +198,10 @@ svg text{font-family:var(--f-mono)}
   <div class="panel"><h3>Built from your measurements</h3><ul class="clean" style="margin-top:8px">
     <li>OLED board 72.5 × 44 mm, holes Ø3 mm, centres 2 mm from both edges</li>
     <li>Glass 62 × 39.5 mm, starting 6 mm from the pin edge and 2 mm from the long edge. It may be up to 5 mm tall: it pokes through the lid window, so the height doesn't matter</li>
-    <li>SuperMini 25 × 18 mm, board under 1 mm, USB-C sticking out up to 2 mm · battery 50 × 22, up to 7.5 mm thick (752248)</li>
+    <li>SuperMini 25 × 18 mm, board under 1 mm, USB-C sticking out 1 mm · battery 50 × 22, up to 7.5 mm thick (752248)</li>
     <li>TP4056 board 26.73 × 17.39 mm with its USB-C, board 0.92 mm, 4.13 mm at the USB-C · slide switch 8.55 × 3.73 × 3.58 mm · diode 1N5824 in heat-shrink, room 11 × 6 × 6 mm</li>
-    <li>Every part sits on 1 mm foam tape. Thicker or thinner tape is fine: the USB-C opening, the switch slot and the button holes leave about ±1 mm</li>
+    <li>The SuperMini sits in a cradle: 2 rails under it, side guides, a back stop with 2 snap hooks, and its front end 1 mm deep in a pocket in the left wall. The USB-C hole is the socket outline + 0.3 mm, so only the socket shows. It can move at most <b id="mcuPlay">0.2 mm</b></li>
+    <li>The other parts sit on 1 mm foam tape. Thicker or thinner tape is fine: the switch slot and the button holes leave about ±1 mm</li>
   </ul></div>
   <div class="callout"><b>Two things I assumed, check them before printing:</b><br>
   1. The OLED's pin header is cut so that it reaches at most <b>4 mm</b> below the board, plastic included (cut the pins about 1.5 mm past the black plastic). The tallest other part on the OLED back is ≤ 3.5 mm.<br>
@@ -419,8 +420,8 @@ svg text{font-family:var(--f-mono)}
   <div class="two">
     <div class="panel"><h3>Files</h3><div class="tbl"><table id="printTbl" style="margin-top:8px"><thead><tr><th>File</th><th>Size (mm)</th><th>Print</th></tr></thead><tbody></tbody></table></div></div>
     <div class="panel"><h3>Settings</h3><ul class="clean" style="margin-top:8px">
-      <li><b>Checked in a real slicer</b> (PrusaSlicer, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 20 % infill, PLA): all 3 files slice with no errors or warnings, no supports, no empty layers. About 20 g of plastic and 2 h 10 min in total</li>
-      <li>Every wall is a whole number of 0.4 mm lines (2 mm case walls, 1.2 mm lid skirt). The only parts printed in the air are short flat bridges over the USB-C opening, the switch slot and the button holes (13 mm at most), which a 0.4 mm nozzle bridges fine</li>
+      <li><b>Checked in a real slicer</b> (PrusaSlicer, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 20 % infill, PLA): all 3 files slice with no errors or warnings, no supports, no empty layers. About 20 g of plastic and 2 h 12 min in total</li>
+      <li>Every wall is a whole number of 0.4 mm lines (2 mm case walls, 1.2 mm lid skirt). The only parts printed in the air are short flat bridges over the USB-C hole, the switch slot and the button holes (6 mm at most), and the 0.7 mm lips of the two snap hooks, which a 0.4 mm nozzle bridges fine</li>
       <li>PLA or PETG, 0.2 mm layers (0.12 mm on the lid looks nicer)</li>
       <li>3 walls, 20 % infill, <b>no supports</b></li>
       <li>Base: open side up. Lid: display side down on the bed</li>
@@ -458,12 +459,12 @@ const P = [
  ["sw_pins","sw","#c9cdd2",1,[6,0,6]],
 ];
 const GROUP = {
- case:["Case base","Hollow: walls, floor, 4 screw posts and the cut-outs. Printed open side up."],
+ case:["Case base","Walls, floor, 4 screw posts, the cut-outs and a cradle for the SuperMini. Printed open side up."],
  tape:["Foam tape pads","About 1 mm double-sided foam tape. It holds every part to the floor."],
  lid:["Lid","Held by the 4 screws. Its skirt drops inside the walls; the glass shows through the window."],
  caps:["Button caps","Printed. The flange sits inside the wall and the plunger sticks out 1 mm."],
  oled:["M242OLED 2.42″ display","72.5 × 44 mm board, clamped by the 4 screws between the posts and the lid."],
- mcu:["ESP32-C3 SuperMini","25 × 18 mm, on tape. Its USB-C socket sits in the left-wall opening."],
+ mcu:["ESP32-C3 SuperMini","25 × 18 mm. Clicks into its cradle: rails, side guides, back stop with 2 hooks. Its USB-C socket fills a hole of its own size in the left wall."],
  bat:["Your 1000 mAh LiPo","50 × 22 × 7.5 mm, on tape along the front wall."],
  cb:["TP4056 charger board","26.7 × 17.4 mm, on tape. Charges and protects the battery; fed from the SuperMini's USB-C. Its own USB-C is not used."],
  btn:["6 × 6 tactile buttons","On tape, pressed sideways through the back wall by the printed caps."],
@@ -616,7 +617,7 @@ function showStep(){
   const s = st.step;
   if (!checks) { stepText.textContent=""; return; }
   if (s===0) stepText.innerHTML = "<b>Step 0.</b> Empty base, straight off the printer.";
-  else { const a = checks.assembly[s-1]; stepText.innerHTML = "<b>Step "+s+" · "+a.part+".</b> "+a.how+(a.ok?' <span class="pill">clear path</span>':' <span class="pill warn">blocked</span>'); }
+  else { const a = checks.assembly[s-1]; stepText.innerHTML = "<b>Step "+s+" · "+a.part+".</b> "+a.how+(a.ok?' <span class="pill">clear path</span>':' <span class="pill warn">blocked</span>')+(a.snap_steps?' <span class="pill">clicks in</span>':''); }
 }
 function goStep(s, animate){
   st.step = Math.max(0, Math.min(11, s)); stepEl.value = st.step; showStep();
@@ -693,7 +694,8 @@ load("checks.json").then(d=>{
   const tb = document.querySelector("#playTbl tbody");
   const mm = v => (v>=3 ? "3+" : v.toFixed(2).replace(/0$/,""));
   tb.innerHTML = d.room.map(r=>"<tr><td>"+r.part+"</td><td>"+r.where+"</td><td class='num'>"+mm(r["-X"])+" / "+mm(r["+X"])+" mm</td><td class='num'>"+mm(r["-Y"])+" / "+mm(r["+Y"])+" mm</td></tr>").join("");
-  $("steps").innerHTML = d.assembly.map(a=>"<li><b>"+a.part+".</b> "+a.how+"</li>").join("");
+  $("steps").innerHTML = d.assembly.map(a=>"<li><b>"+a.part+".</b> "+a.how+(a.snap_steps?" <span class='pill'>clicks in</span>":"")+"</li>").join("");
+  if (d.mcu_play) $("mcuPlay").textContent = Math.max(...Object.values(d.mcu_play)).toFixed(2)+" mm";
   const how = {"case_base.stl":"open side up","case_lid.stl":"display side down","button_caps_x2.stl":"flanges down (both caps in one file)"};
   document.querySelector("#printTbl tbody").innerHTML = d.print.map(p=>"<tr><td class='num'>"+p.file+"</td><td class='num'>"+p.size.join(" × ")+"</td><td>"+how[p.file]+"</td></tr>").join("");
 }).catch(()=>{ $("verdict").innerHTML='<p class="note">Couldn\'t load the check results. Reload the page to try again.</p>'; });
@@ -701,7 +703,7 @@ load("checks.json").then(d=>{
 // --------------- print-file viewer ---------------
 const PINFO = {
   case_base:{name:"Case base", qty:1, place:"Open side up, flat bottom on the bed.",
-    what:"A hollow box: walls, a flat floor for the tape pads, the USB-C opening in the left wall, the switch-lever slot in the right wall, the 2 button holes in the back wall, and the 4 posts for the OLED. Each post has a 1.7 mm hole for an M2×10 screw. The post above the SuperMini hangs from the corner walls, so the board can slide under it."},
+    what:"A box with a flat floor for the tape pads, a cradle for the SuperMini (2 rails, side guides, back stop with 2 snap hooks, a pocket in the left wall), the USB-C hole the size of the socket, the switch-lever slot in the right wall, the 2 button holes in the back wall, and the 4 posts for the OLED. Each post has a 1.7 mm hole for an M2×10 screw. The post above the SuperMini hangs from the corner walls, so the board can slide under it."},
   case_lid:{name:"Lid", qty:1, place:"Display side DOWN on the bed (shown that way).",
     what:"A frame around the glass. The 4 corner holes are countersunk for the M2 machine screws. Underneath are 4 short posts that press the OLED down, and a thin skirt that drops inside the base walls. Tap 'Show upside down' to see it as it sits on the box."},
   button_caps_x2:{name:"Button caps", qty:1, place:"Square flanges down. The file already contains both caps.",
@@ -751,7 +753,7 @@ const PINFO = {
     radius = Math.max(s[0]*n, s[1], s[2]*2)/2 + 4;
     fit();
     // from PrusaSlicer: 0.4 mm nozzle, 0.2 mm layers, 3 walls, 20 % infill, PLA
-    const SL = {case_base:[17,"1 h 48 min"], case_lid:[3,"19 min"], button_caps_x2:[0.2,"2 min"]}[cur];
+    const SL = {case_base:[17,"1 h 50 min"], case_lid:[3,"19 min"], button_caps_x2:[0.2,"2 min"]}[cur];
     const g = SL[0], t = SL[1];
     const info = PINFO[cur];
     document.getElementById("pInfo").innerHTML =

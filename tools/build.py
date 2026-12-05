@@ -10,7 +10,7 @@ import trimesh
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCAD = os.path.join(ROOT, "case.scad")
 
-COMPONENTS = ["base", "lid", "screws", "caps", "tape",
+COMPONENTS = ["base", "base_rigid", "hooks", "lid", "screws", "caps", "tape",
               "oled_pcb", "oled_glass", "oled_back", "oled_hdr",
               "mcu_pcb", "mcu_pads", "mcu_usb", "mcu_chip", "mcu_parts", "battery",
               "tp_pcb", "tp_pads", "tp_usb", "tp_chips",

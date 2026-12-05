@@ -29,7 +29,9 @@ hdr_drop = 4.0;                                // pin-header plastic + pins cut 
 
 // ---------- ESP32-C3 SuperMini - measured -----------------------------
 mcu_l = 25.0; mcu_w = 18; mcu_t = 1.0;          // 25 mm long without the USB-C, 18 wide, board < 1 mm
-usb_w = 8.94; usb_h = 3.26; usb_l = 7.35; usb_over = 2.0;   // USB-C sticks out max 2 mm past the board edge
+usb_w = 8.94; usb_h = 3.26; usb_l = 7.35; usb_over = 1.0;   // measured: USB-C sticks out 1 mm past the board edge
+mcu_raise = 1.5;                               // rails under the board: room for the solder under its pins
+usb_gap = 0.3;                                 // USB-C hole = socket outline + 0.3 mm each side (0.4 mm nozzle)
 
 // ---------- battery - measured ----------------------------------------
 bat_l = 50; bat_w = 22; bat_t = 7.5;            // 752248 = 7.5 mm thick max
@@ -47,6 +49,7 @@ btn = 6.0; btn_body = 3.5; btn_total = 5.0;    // 6x6x5 tactile switch
 // ---------- case ----------
 tape = 1.0;                                    // double-sided foam tape under every part
 clr = 0.3; wall = 2.0; floor_t = 1.6; lid_t = 1.6; r_out = 3.0;
+fit = 0.15;                                    // SuperMini cradle fit
 sfit = 0.25;                                   // lid skirt fit
 skirt = 1.2;                                   // lid skirt wall = 3 lines of a 0.4 mm nozzle
 so_h = 2.0;                                    // lid posts: board top -> lid underside
@@ -64,16 +67,17 @@ holes = [for (u=[hole_in, oled_l-hole_in], v=[hole_in, oled_w-hole_in]) [ox+u, o
 gx0 = ox + glass_u0; gy0 = oy + glass_v0;
 
 // SuperMini: back-left, its USB-C in the -X wall (the socket face is flush with the outside)
-mcu_x0 = wall;  usb_x0 = mcu_x0 - usb_over;
+mcu_x0 = usb_over;  usb_x0 = mcu_x0 - usb_over;   // socket face flush with the outside: the board's front end sits 1 mm deep in a wall pocket
 mcu_y0 = 26.6;  mcu_cy = mcu_y0 + mcu_w/2;
-mcu_z0 = z_part;
+mcu_z0 = floor_t + mcu_raise;
+stop_x0 = mcu_x0 + mcu_l + 0.2; stop_t = 1.2;    // back stop with 2 snap hooks
 usb_zc = mcu_z0 + mcu_t + usb_h/2;
 
 // battery: front, along the -Y wall
 bat_x0 = 8.3; bat_y0 = wall + clr;  bat_x1 = bat_x0 + bat_l; bat_y1 = bat_y0 + bat_w;
 
 // TP4056: back-middle, its USB-C end towards the SuperMini (IN+ / IN- pads are there)
-tp_x0 = mcu_x0 + mcu_l + 0.6;  tp_y0 = 27.0;
+tp_x0 = stop_x0 + stop_t + 0.4;  tp_y0 = 27.0;
 tp_px0 = tp_x0 + tp_usb_over;  tp_pl = tp_l - tp_usb_over;   // the board itself
 tp_cy = tp_y0 + tp_w/2;
 
@@ -100,8 +104,13 @@ module rbox(s, r) { hull() for (x=[r, s[0]-r], y=[r, s[1]-r]) translate([x,y,0])
 module rrect_x(w, h, r, len) { rotate([0,90,0]) hull() for (a=[-1,1], b=[-1,1]) translate([a*(h/2-r), b*(w/2-r), 0]) cylinder(r=r, h=len); }
 
 // ------------------------------ BASE ---------------------------------
-// hollow shell + 4 screw posts; only cut-outs, no holders
-module base() {
+// SuperMini snap hooks over its back corners (they flex when the board clicks in)
+module mcu_hooks() for (y = [mcu_y0, mcu_y0+mcu_w-2.4])
+  translate([stop_x0, y, mcu_z0+mcu_t+0.1])
+    hull() { translate([-0.7,0,0]) cube([1.6, 2.4, 0.3]); translate([0,0,0.8]) cube([0.9,2.4,0.01]); }
+
+// hollow shell + 4 screw posts + a cradle for the SuperMini only; other parts go on tape
+module base(hooks=true) {
   difference() {
     union() {
       difference() {
@@ -114,9 +123,19 @@ module base() {
         translate([holes[1][0], holes[1][1], hang_z]) cylinder(d=hang_d, h=z_oled-hang_z);
         translate([holes[1][0]-hang_d/2, H-wall-0.01, hang_z-hang_drop]) cube([hang_d, 0.01, z_oled-hang_z+hang_drop]);
       }
+      // ---- SuperMini cradle: 2 rails under it, side guides, back stop (+ 2 snap hooks) ----
+      for (y = [mcu_y0+5.0, mcu_y0+11.5]) translate([wall+8, y, floor_t-0.01]) cube([mcu_l-10, 1.5, mcu_raise+0.01]);
+      for (y = [mcu_y0-fit-1.0, mcu_y0+mcu_w+fit])
+        translate([wall-0.01, y, floor_t-0.01]) cube([mcu_l-2, 1.0, mcu_z0+mcu_t+0.8-floor_t]);
+      difference() {
+        translate([stop_x0, mcu_y0-1.2, floor_t-0.01]) cube([stop_t, mcu_w+2.4, mcu_z0+mcu_t+0.9-floor_t]);
+        translate([stop_x0, mcu_cy, mcu_z0+mcu_t+0.9]) rotate([0,45,0]) cube([1.2, mcu_w+4, 1.2], center=true);
+      }
+      if (hooks) mcu_hooks();
     }
-    // USB-C opening (socket face flush with the outside; roomy for tape-height tolerance)
-    translate([-0.01, mcu_cy, usb_zc]) rrect_x(13.0, 7.2, 1.5, wall+0.02);
+    // wall pocket for the board's front end (wall is 1 mm thick there) + USB-C hole the size of the socket
+    translate([mcu_x0, mcu_y0-fit, floor_t]) cube([wall-mcu_x0+0.01, mcu_w+2*fit, mcu_z0+mcu_t+usb_h+0.5-floor_t]);
+    translate([-0.01, mcu_cy, usb_zc]) rrect_x(usb_w+2*usb_gap, usb_h+2*usb_gap, (usb_h+2*usb_gap)/2-0.01, wall+0.02);
     // slide switch lever slot (tall: tape thickness may vary)
     translate([W-wall-0.01, sw_yc-2.6, sw_zc-1.5]) cube([wall+0.02, 5.2, 3.0]);
     // 1.7 mm holes: an M2 machine screw cuts its own thread in the plastic
@@ -217,7 +236,6 @@ module sw_pins()  for (i=[-1:1]) translate([sw_x0+sw_d/2-0.3, sw_yc+i*2.54-0.1, 
 
 // double-sided foam tape pads (slightly smaller than each part)
 module tape() {
-  translate([mcu_x0+3, mcu_y0+2, floor_t]) cube([mcu_l-5, mcu_w-4, tape]);
   translate([bat_x0+3, bat_y0+3, floor_t]) cube([bat_l-6, bat_w-6, tape]);
   translate([tp_px0+3, tp_y0+2, floor_t]) cube([tp_pl-6, tp_w-4, tape]);
   for (x=btn_xs) translate([x-2.5, btn_y0+0.3, floor_t]) cube([5, btn_body-0.6, tape]);
@@ -227,7 +245,7 @@ module tape() {
 
 // ----------------------------- SELECTOR ------------------------------
 module show(n) {
-  if (n=="base") base();
+  if (n=="base") base(); else if (n=="base_rigid") base(false); else if (n=="hooks") mcu_hooks();
   else if (n=="lid") lid(); else if (n=="screws") screws(); else if (n=="tape") tape();
   else if (n=="sw_body") sw_body(); else if (n=="sw_lever") sw_lever(); else if (n=="sw_pins") sw_pins();
   else if (n=="buttons_legs") buttons_legs();
